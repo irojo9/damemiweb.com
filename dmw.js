@@ -2,7 +2,7 @@
    + favicon, barra CTA móvil y modal de salida (conversión) */
 (function () {
   /* dmw:config — generado por tools/build.mjs desde site.config.json. No editar a mano. */
-  var CFG = {"ga4":"G-B27EE57BLZ","phone":"+34662549694","price":"250€","priceFull":"250€ + IVA","entregaHoras":72,"proyectos":111,"resenas":83,"adsId":"","adsWhatsapp":"","adsTelefono":""};
+  var CFG = {"ga4":"G-B27EE57BLZ","phone":"+34662549694","price":"250€","priceFull":"250€ + IVA","entregaHoras":72,"proyectos":111,"resenas":83,"adsId":"AW-18304190974","adsWhatsapp":"eUxfCMbYtcYdEP6Tj5hE","adsTelefono":""};
   /* /dmw:config */
 
   var GA_ID = CFG.ga4;
@@ -185,10 +185,10 @@
           page: location.pathname
         });
         track('whatsapp_click', { link_url: href, page: location.pathname });
-        if (ADS_ID && CFG.adsWhatsapp) track('conversion', { send_to: ADS_ID + '/' + CFG.adsWhatsapp });
+        if (ADS_ID && CFG.adsWhatsapp) track('conversion', { send_to: ADS_ID + '/' + CFG.adsWhatsapp, transport_type: 'beacon' });
       } else if (href.indexOf('tel:') === 0) {
         track('phone_click', { page: location.pathname });
-        if (ADS_ID && CFG.adsTelefono) track('conversion', { send_to: ADS_ID + '/' + CFG.adsTelefono });
+        if (ADS_ID && CFG.adsTelefono) track('conversion', { send_to: ADS_ID + '/' + CFG.adsTelefono, transport_type: 'beacon' });
       } else if (href.indexOf('mailto:') === 0) {
         track('email_click', { page: location.pathname });
       }

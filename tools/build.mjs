@@ -31,9 +31,9 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf
 
 /* Páginas que no llevan la cabecera/pie públicos: son zonas privadas de cliente
    (bloqueadas en robots.txt) con su propia interfaz de aplicación. */
-const SIN_CHROME = new Set(['area-cliente.html', 'areacliente.html', 'onboarding.html']);
+const SIN_CHROME = new Set(['area-cliente.html', 'areacliente.html', 'onboarding.html', 'whatsapp.html']);
 /* Fuera del sitemap: privadas, de error o sin valor de búsqueda propio. */
-const NO_INDEXABLES = new Set(['404.html', 'area-cliente.html', 'areacliente.html', 'onboarding.html']);
+const NO_INDEXABLES = new Set(['404.html', 'area-cliente.html', 'areacliente.html', 'onboarding.html', 'whatsapp.html']);
 
 const cambios = [];
 const avisos = [];
