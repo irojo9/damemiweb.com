@@ -378,7 +378,7 @@ function renderPago() {
   const instrucTransf = `<div class="pago-instruc">
     <strong>🏦 Transferencia bancaria</strong><br>
     <span style="color:var(--mt)">IBAN:</span> <strong>ES16 1583 0001 1390 0616 9025</strong><br>
-    <span style="color:var(--mt)">Titular:</span> <strong>Iván Rojo Bermejo</strong><br>
+    <span style="color:var(--mt)">Titular:</span> <strong>Iván Rojo</strong><br>
     <span style="color:var(--mt)">Concepto:</span> <strong>${concepto}</strong><br>
     <span style="color:var(--mt)">Importe:</span> <strong>${total}€ + IVA</strong>
     <br><button class="pago-copy" onclick="copiarIBAN()">📋 Copiar IBAN</button>
@@ -387,7 +387,7 @@ function renderPago() {
   const instrucBizum = `<div class="pago-instruc">
     <strong>📱 Bizum</strong><br>
     <span style="color:var(--mt)">Número:</span> <strong>667325691</strong><br>
-    <span style="color:var(--mt)">Titular:</span> <strong>Iván Rojo Bermejo</strong><br>
+    <span style="color:var(--mt)">Titular:</span> <strong>Iván Rojo</strong><br>
     <span style="color:var(--mt)">Concepto:</span> <strong>${concepto}</strong><br>
     <span style="color:var(--mt)">Importe:</span> <strong>${total}€ + IVA</strong>
     <br><button class="pago-copy" onclick="copiarBizum()">📋 Copiar teléfono Bizum</button>
@@ -636,7 +636,7 @@ function descargarContrato(fecha) {
 <div class="fecha">En Madrid, a ${fecha}</div>
 
 <h2>1. PARTES DEL CONTRATO</h2>
-<p>De una parte, <strong>Iván Rojo Bermejo</strong>, con DNI 47280800E, en representación de la marca <strong>Dame mi Web</strong> (en adelante, el "Prestador"). De otra parte, <strong>${nombre}</strong>${fd.nif ? ', con NIF/DNI ' + fd.nif : ''} (en adelante, el "Cliente"). Ambas partes se reconocen mutuamente capacidad legal suficiente para obligarse mediante el presente contrato.</p>
+<p>De una parte, <strong>Iván Rojo</strong>, en representación de la marca <strong>Dame mi Web</strong> (en adelante, el "Prestador"). De otra parte, <strong>${nombre}</strong>${fd.nif ? ', con NIF/DNI ' + fd.nif : ''} (en adelante, el "Cliente"). Ambas partes se reconocen mutuamente capacidad legal suficiente para obligarse mediante el presente contrato.</p>
 
 <h2>2. OBJETO DEL SERVICIO</h2>
 <p>El Prestador se compromete a proporcionar <strong>${numW} paquete${numW>1?'s':''} integral${numW>1?'es':''} de presencia digital</strong> que incluye${numW>1?'n':''}:</p>
@@ -673,8 +673,7 @@ ${fd.descuento_pct > 0 ? `<p>Se ha aplicado un descuento del <strong>${fd.descue
 
 <div class="firmas">
   <div class="firma">
-    <strong>Iván Rojo Bermejo (Prestador)</strong>
-    DNI: 47280800E<br>
+    <strong>Iván Rojo (Prestador)</strong>
     Dame mi Web<br><br><br>
     Firma: ____________________
   </div>
