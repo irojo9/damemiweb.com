@@ -23,6 +23,12 @@
     "conversionTelefono": ""
   },
 
+  "googleAds2": {
+    "_comment": "Segunda cuenta de Google Ads (login hefestoforgelabs@gmail.com, cuenta 979-874-8470). Mide los clics en WhatsApp de la campaña de Dame mi web de esa cuenta. Vacío = no se envía nada.",
+    "id": "AW-18626774303",
+    "conversionWhatsapp": "HDX0CLLXxtAdEJ-K-LFF"
+  },
+
   "web": {
     "priceAmount": "250",
     "priceCurrency": "EUR",

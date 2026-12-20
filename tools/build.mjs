@@ -680,7 +680,9 @@ function actualizarDmwJs() {
     resenas: cfg.resenas.count,
     adsId: (cfg.googleAds && cfg.googleAds.id) || '',
     adsWhatsapp: (cfg.googleAds && cfg.googleAds.conversionWhatsapp) || '',
-    adsTelefono: (cfg.googleAds && cfg.googleAds.conversionTelefono) || ''
+    adsTelefono: (cfg.googleAds && cfg.googleAds.conversionTelefono) || '',
+    adsId2: (cfg.googleAds2 && cfg.googleAds2.id) || '',
+    adsWhatsapp2: (cfg.googleAds2 && cfg.googleAds2.conversionWhatsapp) || ''
   };
   const iconos = {};
   for (const n of ['menu', 'close', 'phone', 'whatsapp']) iconos[n] = icon(n, { size: 17 });

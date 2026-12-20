@@ -2,13 +2,15 @@
    + favicon, barra CTA móvil y modal de salida (conversión) */
 (function () {
   /* dmw:config — generado por tools/build.mjs desde site.config.json. No editar a mano. */
-  var CFG = {"ga4":"G-B27EE57BLZ","phone":"+34662549694","price":"250€","priceFull":"250€ + IVA","entregaHoras":72,"proyectos":111,"resenas":83,"adsId":"AW-18304190974","adsWhatsapp":"eUxfCMbYtcYdEP6Tj5hE","adsTelefono":""};
+  var CFG = {"ga4":"G-B27EE57BLZ","phone":"+34662549694","price":"250€","priceFull":"250€ + IVA","entregaHoras":72,"proyectos":111,"resenas":83,"adsId":"AW-18304190974","adsWhatsapp":"eUxfCMbYtcYdEP6Tj5hE","adsTelefono":"","adsId2":"AW-18626774303","adsWhatsapp2":"HDX0CLLXxtAdEJ-K-LFF"};
   /* /dmw:config */
 
   var GA_ID = CFG.ga4;
   /* Google Ads: id de cuenta (AW-...) y etiquetas de conversion, desde site.config.json.
      Si estan vacios no se envia nada a Google Ads. */
   var ADS_ID = CFG.adsId || '';
+  /* Segunda cuenta de Google Ads (opcional): solo mide los clics en WhatsApp. */
+  var ADS_ID2 = CFG.adsId2 || '';
 
   /* Visitas que llegan desde un anuncio de Google (gclid/gbraid/wbraid o utm_source=google
      con medio de pago). Se recuerda durante la sesion para que, aunque naveguen por otras
@@ -120,11 +122,13 @@
     if (localStorage.getItem('cookie-consent') === 'rejected') {
       window['ga-disable-' + GA_ID] = true;
       if (ADS_ID) window['ga-disable-' + ADS_ID] = true;
+      if (ADS_ID2) window['ga-disable-' + ADS_ID2] = true;
     }
   } catch (e) {}
 
   /* 1b. Etiqueta de Google Ads: usa el mismo gtag.js que Analytics */
   if (ADS_ID && typeof window.gtag === 'function') window.gtag('config', ADS_ID);
+  if (ADS_ID2 && typeof window.gtag === 'function') window.gtag('config', ADS_ID2);
 
   /* 2. Inyectar banner de cookies si no existe en la página */
   function initCookieBanner() {
@@ -161,6 +165,7 @@
       try { localStorage.setItem('cookie-consent', 'rejected'); } catch (e) {}
       window['ga-disable-' + GA_ID] = true;
       if (ADS_ID) window['ga-disable-' + ADS_ID] = true;
+      if (ADS_ID2) window['ga-disable-' + ADS_ID2] = true;
       bar.classList.remove('show');
     });
 
@@ -186,6 +191,7 @@
         });
         track('whatsapp_click', { link_url: href, page: location.pathname });
         if (ADS_ID && CFG.adsWhatsapp) track('conversion', { send_to: ADS_ID + '/' + CFG.adsWhatsapp, transport_type: 'beacon' });
+        if (ADS_ID2 && CFG.adsWhatsapp2) track('conversion', { send_to: ADS_ID2 + '/' + CFG.adsWhatsapp2, transport_type: 'beacon' });
       } else if (href.indexOf('tel:') === 0) {
         track('phone_click', { page: location.pathname });
         if (ADS_ID && CFG.adsTelefono) track('conversion', { send_to: ADS_ID + '/' + CFG.adsTelefono, transport_type: 'beacon' });
