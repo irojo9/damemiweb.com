@@ -106,7 +106,6 @@ Cobertura en toda España, con página propia para:
 
 Guías prácticas para negocios locales sobre web, SEO local y captación:
 
-- [Cuánto cuesta una página web en España en 2026](https://www.damemiweb.com/blog/cuanto-cuesta-pagina-web-espana-2026)
 - [Qué es el GEO y cómo hacer que ChatGPT recomiende tu negocio](https://www.damemiweb.com/blog/que-es-geo-seo-inteligencia-artificial)
 - [SEO local: guía para autónomos](https://www.damemiweb.com/blog/seo-local-guia-autonomos-2026)
 - [Google Business Profile para negocios locales](https://www.damemiweb.com/blog/google-business-profile-negocios-locales)

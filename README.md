@@ -38,11 +38,15 @@ node tools/check.mjs      # comprobaciones antes de publicar
 | `/sectores`, `/auditorias`, `/marketing`, `/aviso-legal` | `tools/paginas-nuevas.mjs` | `node tools/build.mjs` |
 | El portfolio de la home o la franja "Otros servicios" (y `DESTACADAS`, las webs fijas de la home) | `tools/portfolio.mjs` | `node tools/build.mjs` |
 | Las capturas del portfolio de la home | nada: las hace el workflow *Capturas del portfolio* (o `node tools/capturas.mjs` en local, con Playwright) | se commitean solas |
+| El contenido local de las páginas de ciudad y sector×ciudad (barrios, municipios, idioma, claves del sector, dudas) | `tools/contenido-local.mjs` | `node tools/build.mjs` |
+| Los tres artículos de "Sigue leyendo" al final de cada post | `tools/blog-relacionados.mjs` | `node tools/build.mjs` |
 | El texto propio de una página concreta | ese `.html` | `node tools/build.mjs` |
 | Iconos, `theme-color`, manifest, `og:site_name` y la carga diferida de Analytics (el `<head>` común) | `cabeza()` en `tools/partials.mjs` | `node tools/build.mjs` |
 | Animaciones comunes (transición entre páginas, barra de progreso, revelados, contadores) | CSS en `headerCSS()` de `tools/partials.mjs` y `initReveal`/`initContadores` en `dmw.js` | `node tools/build.mjs` |
 
-Los ficheros **generados por completo** (no editar a mano): `sitemap.xml`, la
+Los ficheros **generados por completo** (no editar a mano): `sitemap.xml`,
+`tools/lastmod.json` (fecha real de cada página para el `<lastmod>` del sitemap:
+solo avanza cuando cambia el HTML de esa página), la
 línea `Sitemap:` de `robots.txt`, `sectores.html`, `auditorias.html`,
 `marketing.html`, `aviso-legal.html`, las landings de `tools/sectores-nuevos.mjs`, y dentro de `dmw.js` los bloques
 `dmw:config` y `dmw:icons`.
@@ -55,6 +59,8 @@ Dentro de las páginas, lo que hay entre marcadores también es generado:
 <!--dmw:portfolio--> … <!--/dmw:portfolio-->   (solo en la home)
 <!--dmw:otros--> … <!--/dmw:otros-->           (solo en la home)
 <!--dmw:proyectos--> … <!--/dmw:proyectos-->   (solo en /proyectos)
+<!--dmw:local--> … <!--/dmw:local-->           (páginas de ciudad y sector×ciudad)
+<!--dmw:leer--> … <!--/dmw:leer-->             (artículos del blog)
 ```
 
 ---

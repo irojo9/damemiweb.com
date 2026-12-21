@@ -55,3 +55,8 @@
 /juego-mudanzas   /juego_mudanzas   301
 /juego            /juego_mudanzas   301
 
+
+# ---------------------------------------------------------------------------
+# Blog: artículos fusionados (canibalizaban la misma búsqueda)
+# ---------------------------------------------------------------------------
+/blog/cuanto-cuesta-pagina-web-espana-2026   /blog/cuanto-cuesta-pagina-web-autonomos   301
