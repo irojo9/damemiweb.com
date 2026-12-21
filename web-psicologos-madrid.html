@@ -118,10 +118,10 @@ footer{background:#050505;padding:48px 40px 24px;border-top:1px solid var(--bord
 .dc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:0}
 .dc-grid>div{padding:18px 22px;border-bottom:1px solid var(--border)}
 .dc-grid>div:nth-child(odd){border-right:1px solid var(--border)}
-.dc-grid dt{font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:rgba(245,243,238,.42);margin-bottom:5px}
+.dc-grid dt{font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:rgba(245,243,238,.62);margin-bottom:5px}
 .dc-grid dd{font-size:15.5px;line-height:1.5;color:var(--white);font-weight:500}
-.dc-grid dd a{color:var(--blue);text-decoration:underline}
-.dc-upd{margin-top:18px;font-size:13px;color:rgba(245,243,238,.35)}
+.dc-grid dd a{color:#7FA3F5;text-decoration:underline}
+.dc-upd{margin-top:18px;font-size:13px;color:rgba(245,243,238,.6)}
 @media(max-width:820px){.dc-grid{grid-template-columns:1fr}.dc-grid>div:nth-child(odd){border-right:none}.dc-lead{font-size:16px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.damemiweb.com/"},{"@type":"ListItem","position":2,"name":"Web para Psicólogos","item":"https://www.damemiweb.com/web-psicologos"},{"@type":"ListItem","position":3,"name":"Web para Psicólogos en Madrid"}]}</script>
@@ -188,7 +188,7 @@ html.dmw-intro-on .dmw-brand .dmw-logo{opacity:0}
   <div class="sk">Pulsa para saltar</div>
 </div>
 <script>(function(){var d=document.getElementById('dmw-intro'),h=document.documentElement,K='dmw-intro';
-try{if(sessionStorage.getItem(K)||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)){d.remove();return}sessionStorage.setItem(K,'1')}catch(e){d.remove();return}
+try{if(localStorage.getItem(K)||/[?&](gclid|gbraid|wbraid|utm_medium=(cpc|ppc|paid))/i.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)){d.remove();return}localStorage.setItem(K,'1')}catch(e){d.remove();return}
 h.classList.add('dmw-intro-on');
 var sp=d.querySelector('.sp'),f='';for(var i=0;i<18;i++){var a=-Math.PI*(.05+Math.random()*1.25),r=60+Math.random()*130;f+='<i style="--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r).toFixed(0)+'px;--d:'+(.92+Math.random()*.12).toFixed(2)+'s;--t:'+(.7+Math.random()*.5).toFixed(2)+'s"></i>'}sp.innerHTML=f;
 var done=0,ts=[];function T(fn,ms){ts.push(setTimeout(fn,ms))}
@@ -511,8 +511,8 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 <style>
 .city-mesh{padding:56px 0;border-top:1px solid var(--border,#E4E4E4)}
 .city-mesh .cm-head{text-align:center;margin-bottom:28px}
-.city-mesh .cm-eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#1347CC;margin-bottom:8px}
-.city-mesh h2{font-family:var(--serif,Georgia,serif);font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--ink,#0E0E0E);letter-spacing:-.3px}
+.city-mesh .cm-eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7FA3F5;margin-bottom:8px}
+.city-mesh h2{font-family:var(--display,'Fraunces',Georgia,serif);font-size:clamp(22px,3vw,30px);font-weight:600;color:#F6F3EE;letter-spacing:-.3px}
 .city-mesh .cm-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:0 auto}
 .city-mesh .cm-chip{font-size:14px;font-weight:500;color:var(--ink,#0E0E0E);background:var(--bg,#F6F3EE);border:1px solid var(--border,#E4E4E4);border-radius:100px;padding:10px 20px;transition:all .15s;text-decoration:none}
 .city-mesh .cm-chip:hover{border-color:#1347CC;color:#1347CC;background:#fff}
@@ -549,7 +549,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 .dmw-ft ul a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .15s}
 .dmw-ft ul a:hover{color:#fff}
 .dmw-ft-bot{border-top:1px solid #1F1F1F;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.dmw-ft-bot p{font-size:13px;font-weight:300;color:rgba(255,255,255,.4);margin:0}
+.dmw-ft-bot p{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin:0}
 .dmw-ft-soc{display:flex;gap:8px}
 .dmw-ft-soc a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid #262626;color:rgba(255,255,255,.6);text-decoration:none;transition:all .15s}
 .dmw-ft-soc a:hover{color:#fff;border-color:#7FA3F5}

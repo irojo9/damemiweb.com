@@ -781,7 +781,7 @@ function relacionadosBlog(html, file) {
   const envuelto = `${marca}\n${contenido}\n${cierre}\n`;
   if (html.includes(marca)) return html.replace(new RegExp(`${marca}[\\s\\S]*?${cierre}\\n?`), () => envuelto);
   const pie = html.indexOf('<!--dmw:footer-->');
-  if (pie < 0) { avisos.push(`${file}: sin pie donde insertar "Sigue leyendo"`); return html; }
+  if (pie < 0) { avisos.push(`${file}: sin pie donde insertar "Más artículos"`); return html; }
   return html.slice(0, pie) + envuelto + html.slice(pie);
 }
 

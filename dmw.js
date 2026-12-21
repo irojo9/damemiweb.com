@@ -139,21 +139,22 @@
 
     var css = '#dmw-cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:rgba(14,14,14,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #2A2A2A;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;transform:translateY(100%);transition:transform .5s cubic-bezier(.16,1,.3,1);font-family:\'DM Sans\',system-ui,sans-serif}'
       + '#dmw-cookie-banner.show{transform:translateY(0)}'
-      + '#dmw-cookie-banner .cb-t{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.55;flex:1;min-width:260px}'
+      + '#dmw-cookie-banner .cb-t{font-size:13px;font-weight:300;color:rgba(255,255,255,.72);line-height:1.55;flex:1;min-width:260px}'
       + '#dmw-cookie-banner .cb-t a{color:#7FA3F5}'
       + '#dmw-cookie-banner .cb-btns{display:flex;gap:8px}'
       + '#dmw-cookie-banner button{padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;transition:all .15s}'
-      + '#dmw-cookie-banner .cb-r{background:transparent;border:1px solid #2A2A2A;color:rgba(255,255,255,.55)}'
+      + '#dmw-cookie-banner .cb-r{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:500}'
       + '#dmw-cookie-banner .cb-r:hover{border-color:#8C8C8C;color:#fff}'
-      + '#dmw-cookie-banner .cb-a{background:#7FA3F5;color:#0E0E0E;border:none;font-weight:500}'
-      + '#dmw-cookie-banner .cb-a:hover{opacity:.88}';
+      + '#dmw-cookie-banner .cb-a{background:#7FA3F5;color:#0E0E0E;border:1px solid #7FA3F5;font-weight:500}'
+      + '#dmw-cookie-banner .cb-a:hover{opacity:.88}'
+      + '@media(max-width:640px){#dmw-cookie-banner{padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}#dmw-cookie-banner .cb-t{font-size:12.5px;line-height:1.4;flex:1 1 100%;margin:0}#dmw-cookie-banner .cb-btns{width:100%}#dmw-cookie-banner button{flex:1}}';
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
 
     var bar = document.createElement('div');
     bar.id = 'dmw-cookie-banner';
-    bar.innerHTML = '<p class="cb-t">Usamos cookies propias y de terceros (Google Analytics y Google Ads) para analizar el tráfico y medir nuestros anuncios. <a href="/cookies">Política de cookies</a></p>'
+    bar.innerHTML = '<p class="cb-t">Usamos cookies propias y de terceros (Google Analytics y Google Ads) para analizar visitas y medir anuncios. <a href="/cookies">Política de cookies</a></p>'
       + '<div class="cb-btns"><button class="cb-r">Rechazar</button><button class="cb-a">Aceptar</button></div>';
     document.body.appendChild(bar);
 

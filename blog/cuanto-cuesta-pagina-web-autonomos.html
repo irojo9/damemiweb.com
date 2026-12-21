@@ -99,12 +99,12 @@ hr{border:none;border-top:1px solid var(--border);margin:40px 0}
 .option-body{padding:18px 22px}
 .option-body p{font-size:14px;font-weight:300;color:var(--muted);line-height:1.65;margin-bottom:12px}
 .pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pros h4,.cons h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
-.pros h4{color:#059669}
-.cons h4{color:#DC2626}
+.pros h3,.cons h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.pros h3{color:#047857}
+.cons h3{color:#B91C1C}
 .pros li,.cons li{font-size:13px;font-weight:300;color:var(--ink-2);padding-left:16px;margin-bottom:4px;position:relative}
-.pros li::before{content:'✓';position:absolute;left:0;color:#059669;font-weight:600;font-size:12px}
-.cons li::before{content:'✗';position:absolute;left:0;color:#DC2626;font-weight:600;font-size:12px}
+.pros li::before{content:'✓';position:absolute;left:0;color:#047857;font-weight:600;font-size:12px}
+.cons li::before{content:'✗';position:absolute;left:0;color:#B91C1C;font-weight:600;font-size:12px}
 .pros ul,.cons ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:0}
 
 .cta-block{background:var(--ink);border-radius:16px;padding:40px;text-align:center;margin:48px 0}
@@ -118,7 +118,7 @@ hr{border:none;border-top:1px solid var(--border);margin:40px 0}
 .related-card{background:var(--bg);border-radius:12px;padding:20px;text-decoration:none;transition:all .15s;display:block}
 .related-card:hover{background:var(--border)}
 .related-card .rtag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;display:block}
-.related-card h4{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);line-height:1.3}
+.related-card h3{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);line-height:1.3}
 .author-box{display:flex;align-items:center;gap:16px;padding:28px;background:var(--bg);border-radius:12px;margin:40px 0}
 .author-avatar{width:52px;height:52px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .author-name{font-size:15px;font-weight:600;color:var(--ink)}
@@ -196,7 +196,7 @@ html.dmw-intro-on .dmw-brand .dmw-logo{opacity:0}
   <div class="sk">Pulsa para saltar</div>
 </div>
 <script>(function(){var d=document.getElementById('dmw-intro'),h=document.documentElement,K='dmw-intro';
-try{if(sessionStorage.getItem(K)||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)){d.remove();return}sessionStorage.setItem(K,'1')}catch(e){d.remove();return}
+try{if(localStorage.getItem(K)||/[?&](gclid|gbraid|wbraid|utm_medium=(cpc|ppc|paid))/i.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)){d.remove();return}localStorage.setItem(K,'1')}catch(e){d.remove();return}
 h.classList.add('dmw-intro-on');
 var sp=d.querySelector('.sp'),f='';for(var i=0;i<18;i++){var a=-Math.PI*(.05+Math.random()*1.25),r=60+Math.random()*130;f+='<i style="--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r).toFixed(0)+'px;--d:'+(.92+Math.random()*.12).toFixed(2)+'s;--t:'+(.7+Math.random()*.5).toFixed(2)+'s"></i>'}sp.innerHTML=f;
 var done=0,ts=[];function T(fn,ms){ts.push(setTimeout(fn,ms))}
@@ -421,7 +421,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
           <p>Son plataformas que te permiten crear una web sin saber programar arrastrando elementos. La versión gratuita existe pero tiene limitaciones importantes: dominio con el nombre de la plataforma (tunegocio.wix.com), publicidad de la plataforma visible y funcionalidades básicas.</p>
           <div class="pros-cons">
             <div class="pros">
-              <h4>A favor</h4>
+              <h3>A favor</h3>
               <ul>
                 <li>Sin coste inicial</li>
                 <li>Sin conocimientos técnicos</li>
@@ -429,7 +429,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
               </ul>
             </div>
             <div class="cons">
-              <h4>En contra</h4>
+              <h3>En contra</h3>
               <ul>
                 <li>Dominio sin marca propia</li>
                 <li>Mal posicionamiento SEO</li>
@@ -460,7 +460,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
           <p>Es la opción con mejor relación calidad-precio para la mayoría de autónomos: obtienes una web personalizada, con SEO básico configurado, responsive y publicada en menos de una semana por el precio de una cena para cuatro personas.</p>
           <div class="pros-cons">
             <div class="pros">
-              <h4>A favor</h4>
+              <h3>A favor</h3>
               <ul>
                 <li>Precio fijo sin sorpresas</li>
                 <li>Dominio propio incluido</li>
@@ -470,7 +470,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
               </ul>
             </div>
             <div class="cons">
-              <h4>En contra</h4>
+              <h3>En contra</h3>
               <ul>
                 <li>Menos personalización que una agencia</li>
                 <li>Sin funciones avanzadas (reservas complejas, ecommerce)</li>
@@ -493,7 +493,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
           <p>Un diseñador o desarrollador web independiente que trabaja contigo para crear una web a medida. El precio varía según la experiencia del profesional, el número de páginas y las funcionalidades requeridas.</p>
           <div class="pros-cons">
             <div class="pros">
-              <h4>A favor</h4>
+              <h3>A favor</h3>
               <ul>
                 <li>Alta personalización</li>
                 <li>Trato directo y personal</li>
@@ -501,7 +501,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
               </ul>
             </div>
             <div class="cons">
-              <h4>En contra</h4>
+              <h3>En contra</h3>
               <ul>
                 <li>Precio más elevado</li>
                 <li>Plazos variables (2-8 semanas)</li>
@@ -594,12 +594,12 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
       <h3>Artículos relacionados</h3>
       <div class="related-grid">
         <a href="/blog/errores-seo-pequenos-negocios" class="related-card">
-          <span class="rtag" style="color:#DC2626">SEO</span>
-          <h4>Los 7 errores SEO que hunden la visibilidad de tu negocio</h4>
+          <span class="rtag" style="color:#B91C1C">SEO</span>
+          <h3>Los 7 errores SEO que hunden la visibilidad de tu negocio</h3>
         </a>
         <a href="/blog/por-que-necesitas-web-aunque-tengas-instagram" class="related-card">
           <span class="rtag" style="color:#1347CC">Diseño Web</span>
-          <h4>Por qué necesitas web aunque ya tengas Instagram</h4>
+          <h3>Por qué necesitas web aunque ya tengas Instagram</h3>
         </a>
       </div>
     </div>
@@ -621,6 +621,8 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 </div>
 <!--dmw:leer-->
 <style>
+/* Enlaces dentro del texto: subrayados, para que no dependan solo del color. */
+:is(p,li)>a:not([class]):not([style]):not(:is(header,footer,nav,.dmw-ft,.dmw-mob,.related) *){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .dmw-leer{max-width:740px;margin:48px auto 0;padding:0 24px;font-family:var(--sans,'DM Sans',system-ui,sans-serif)}
 .dmw-leer h2{font-family:var(--serif,'Fraunces',Georgia,serif);font-size:24px;font-weight:600;color:#0E0E0E;margin:0 0 16px}
 .dmw-leer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -629,7 +631,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 .dmw-leer a:hover{border-color:#1347CC;color:#1347CC}
 </style>
 <nav class="dmw-leer" aria-labelledby="leer-t">
-  <h2 id="leer-t">Sigue leyendo</h2>
+  <h2 id="leer-t">Más artículos</h2>
   <ul>
     <li><a href="/blog/presupuesto-pagina-web-que-debe-incluir">Presupuesto de página web: qué debe incluir (y las trampas que debes evitar)</a></li>
     <li><a href="/blog/dominio-com-o-es-cual-elegir">¿Dominio .com o .es? Cuál Elegir para tu Negocio (y los Errores a Evitar)</a></li>
@@ -655,7 +657,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 .dmw-ft ul a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .15s}
 .dmw-ft ul a:hover{color:#fff}
 .dmw-ft-bot{border-top:1px solid #1F1F1F;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.dmw-ft-bot p{font-size:13px;font-weight:300;color:rgba(255,255,255,.4);margin:0}
+.dmw-ft-bot p{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin:0}
 .dmw-ft-soc{display:flex;gap:8px}
 .dmw-ft-soc a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid #262626;color:rgba(255,255,255,.6);text-decoration:none;transition:all .15s}
 .dmw-ft-soc a:hover{color:#fff;border-color:#7FA3F5}

@@ -1,5 +1,5 @@
 /**
- * "Sigue leyendo": tres o cuatro artículos relacionados al final de cada post.
+ * "Más artículos": tres o cuatro artículos relacionados al final de cada post.
  *
  * Por qué existe: varios artículos solo recibían el enlace del índice del
  * blog, y Google rastrea y valora menos una página a la que casi nada enlaza.
@@ -47,6 +47,8 @@ export function bloqueRelacionados(slug, titulo) {
   const rel = (RELACIONADOS[slug] || []).map(s => [s, titulo(s)]).filter(([, t]) => t);
   if (!rel.length) return null;
   return `<style>
+/* Enlaces dentro del texto: subrayados, para que no dependan solo del color. */
+:is(p,li)>a:not([class]):not([style]):not(:is(header,footer,nav,.dmw-ft,.dmw-mob,.related) *){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .dmw-leer{max-width:740px;margin:48px auto 0;padding:0 24px;font-family:var(--sans,'DM Sans',system-ui,sans-serif)}
 .dmw-leer h2{font-family:var(--serif,'Fraunces',Georgia,serif);font-size:24px;font-weight:600;color:#0E0E0E;margin:0 0 16px}
 .dmw-leer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -55,7 +57,7 @@ export function bloqueRelacionados(slug, titulo) {
 .dmw-leer a:hover{border-color:#1347CC;color:#1347CC}
 </style>
 <nav class="dmw-leer" aria-labelledby="leer-t">
-  <h2 id="leer-t">Sigue leyendo</h2>
+  <h2 id="leer-t">Más artículos</h2>
   <ul>
     ${rel.map(([s, t]) => `<li><a href="/blog/${s}">${esc(t)}</a></li>`).join('\n    ')}
   </ul>

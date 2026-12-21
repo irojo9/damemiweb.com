@@ -59,7 +59,7 @@ h1{font-family:var(--serif);font-size:clamp(28px,4vw,48px);font-weight:600;line-
 .cb{background:var(--blue-lt);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:20px 24px;margin:28px 0}
 .cb p{color:#1347CC;margin:0;font-size:16px}
 .check{background:var(--bg);border-radius:12px;padding:24px 28px;margin:28px 0}
-.check h4{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:16px}
+.check h3{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);margin-bottom:16px}
 .check ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;margin:0}
 .check li{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:400;color:var(--ink-2)}
 .check li::before{content:'✓';color:var(--blue);font-weight:700;flex-shrink:0;font-size:14px;margin-top:1px}
@@ -76,7 +76,7 @@ hr{border:none;border-top:1px solid var(--border);margin:40px 0}
 .rc{background:var(--bg);border-radius:12px;padding:20px;text-decoration:none;display:block}
 .rc:hover{background:var(--border)}
 .rc .rt{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;display:block}
-.rc h4{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);line-height:1.3}
+.rc h3{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);line-height:1.3}
 @media(max-width:600px){nav{padding:0 20px}.rg{grid-template-columns:1fr}.hero{padding:40px 0 36px}}
 </style>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
@@ -142,7 +142,7 @@ html.dmw-intro-on .dmw-brand .dmw-logo{opacity:0}
   <div class="sk">Pulsa para saltar</div>
 </div>
 <script>(function(){var d=document.getElementById('dmw-intro'),h=document.documentElement,K='dmw-intro';
-try{if(sessionStorage.getItem(K)||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)){d.remove();return}sessionStorage.setItem(K,'1')}catch(e){d.remove();return}
+try{if(localStorage.getItem(K)||/[?&](gclid|gbraid|wbraid|utm_medium=(cpc|ppc|paid))/i.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)){d.remove();return}localStorage.setItem(K,'1')}catch(e){d.remove();return}
 h.classList.add('dmw-intro-on');
 var sp=d.querySelector('.sp'),f='';for(var i=0;i<18;i++){var a=-Math.PI*(.05+Math.random()*1.25),r=60+Math.random()*130;f+='<i style="--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r).toFixed(0)+'px;--d:'+(.92+Math.random()*.12).toFixed(2)+'s;--t:'+(.7+Math.random()*.5).toFixed(2)+'s"></i>'}sp.innerHTML=f;
 var done=0,ts=[];function T(fn,ms){ts.push(setTimeout(fn,ms))}
@@ -331,7 +331,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 <p>Google posiciona mejor las webs rápidas → más visitas. Los usuarios se quedan en webs rápidas → mejores señales para Google → mejor posicionamiento. La velocidad no es un detalle técnico: es la base sobre la que funciona todo lo demás.</p>
 
 <div class="check">
-<h4>Test rápido de tu web — hazlo ahora</h4>
+<h3>Test rápido de tu web — hazlo ahora</h3>
 <ul>
 <li>Mide tu web en pagespeed.web.dev (vista móvil)</li>
 <li>Ábrela con datos móviles (no WiFi) y cuenta los segundos</li>
@@ -352,8 +352,8 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 </div><div class="cw"><div class="rel">
   <h3>Artículos relacionados</h3>
   <div class="rg">
-    <a href="/blog/web-barata-vs-web-profesional" class="rc"><span class="rt" style="color:#1347CC">Web</span><h4>Web barata vs web profesional: las diferencias reales</h4></a>
-    <a href="/blog/cuanto-tarda-posicionarse-web-google" class="rc"><span class="rt" style="color:#DC2626">SEO</span><h4>¿Cuánto tarda una web en posicionarse en Google?</h4></a>
+    <a href="/blog/web-barata-vs-web-profesional" class="rc"><span class="rt" style="color:#1347CC">Web</span><h3>Web barata vs web profesional: las diferencias reales</h3></a>
+    <a href="/blog/cuanto-tarda-posicionarse-web-google" class="rc"><span class="rt" style="color:#B91C1C">SEO</span><h3>¿Cuánto tarda una web en posicionarse en Google?</h3></a>
   </div>
 </div></div></div>
 
@@ -372,6 +372,8 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 </div>
 <!--dmw:leer-->
 <style>
+/* Enlaces dentro del texto: subrayados, para que no dependan solo del color. */
+:is(p,li)>a:not([class]):not([style]):not(:is(header,footer,nav,.dmw-ft,.dmw-mob,.related) *){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .dmw-leer{max-width:740px;margin:48px auto 0;padding:0 24px;font-family:var(--sans,'DM Sans',system-ui,sans-serif)}
 .dmw-leer h2{font-family:var(--serif,'Fraunces',Georgia,serif);font-size:24px;font-weight:600;color:#0E0E0E;margin:0 0 16px}
 .dmw-leer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -380,7 +382,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 .dmw-leer a:hover{border-color:#1347CC;color:#1347CC}
 </style>
 <nav class="dmw-leer" aria-labelledby="leer-t">
-  <h2 id="leer-t">Sigue leyendo</h2>
+  <h2 id="leer-t">Más artículos</h2>
   <ul>
     <li><a href="/blog/senales-web-pierde-clientes">10 señales de que tu web te está haciendo perder clientes</a></li>
     <li><a href="/blog/wordpress-vs-web-a-medida-autonomos">WordPress, Wix o Web a Medida: Qué le Conviene de Verdad a un Autónomo</a></li>
@@ -405,7 +407,7 @@ img.onload=function(){if(done)return;clearTimeout(ab);d.classList.add('go');T(fl
 .dmw-ft ul a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .15s}
 .dmw-ft ul a:hover{color:#fff}
 .dmw-ft-bot{border-top:1px solid #1F1F1F;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.dmw-ft-bot p{font-size:13px;font-weight:300;color:rgba(255,255,255,.4);margin:0}
+.dmw-ft-bot p{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin:0}
 .dmw-ft-soc{display:flex;gap:8px}
 .dmw-ft-soc a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid #262626;color:rgba(255,255,255,.6);text-decoration:none;transition:all .15s}
 .dmw-ft-soc a:hover{color:#fff;border-color:#7FA3F5}
