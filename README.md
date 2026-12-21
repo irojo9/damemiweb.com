@@ -1,6 +1,6 @@
 # damemiweb.com
 
-Sitio estático servido por **Cloudflare Pages** directamente desde la raíz de
+Sitio estático servido por **GitHub Pages** (fichero `CNAME`) directamente desde la raíz de
 este repositorio. **No hay paso de compilación en el hosting**: lo que hay en
 `main` es exactamente lo que se publica.
 
@@ -91,14 +91,24 @@ python3 -m http.server 8000
 ## Dominio canónico
 
 Todo apunta a `https://www.damemiweb.com`. La redirección 301 de
-`damemiweb.com` → `www.damemiweb.com` **no está en `_redirects`**: Cloudflare
-Pages no permite condicionar una regla por nombre de host. Vive como *Redirect
-Rule* de la zona de Cloudflare y debe seguir activa. Comprobación:
+`damemiweb.com` → `www.damemiweb.com` **no está en `_redirects`**: depende del
+hosting y del DNS del dominio. Comprobación:
 
 ```sh
 curl -sI https://damemiweb.com/ | grep -i '^location'
 # location: https://www.damemiweb.com/
 ```
+
+---
+
+## Redirecciones y cabeceras
+
+GitHub Pages **ignora** `_redirects` y `_headers` (son de Cloudflare Pages, que
+también construye el repositorio, pero no atiende el dominio). Las cabeceras de
+caché de `_headers`, por tanto, no se aplican en producción.
+
+Para redirigir una URL antigua, añade la regla en `_redirects`: el generador crea
+además una página que redirige al instante (`tools/redirecciones.mjs`).
 
 ---
 

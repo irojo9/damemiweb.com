@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { redirecciones } from './redirecciones.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
@@ -43,7 +44,9 @@ function ficheros(ext) {
   return out.sort();
 }
 
-const HTML = ficheros(['.html']);
+const REDIR = redirecciones();
+const ES_REDIR = new Set(REDIR.map(r => r.fichero));
+const HTML = ficheros(['.html']).filter(f => !ES_REDIR.has(f));
 const TEXTO = ficheros(['.html', '.xml', '.txt']);
 const leer = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -184,6 +187,10 @@ for (const f of HTML) {
 }
 rotos.length ? mal(`${rotos.length} enlaces internos rotos`, [...new Set(rotos)]) : ok('ningún enlace interno roto');
 anclasRotas.length ? mal(`${anclasRotas.length} anclas rotas`, [...new Set(anclasRotas)]) : ok('ninguna ancla rota');
+
+const malRedir = REDIR.filter(r => !existe(r.destino) || ES_REDIR.has(r.destino.slice(1) + '.html') || !fs.existsSync(path.join(ROOT, r.fichero)))
+  .map(r => `${r.origen} → ${r.destino}`);
+malRedir.length ? mal(`${malRedir.length} redirecciones sin página o sin destino`, malRedir) : ok(`${REDIR.length} redirecciones con su página y un destino que existe`);
 
 const { RELACIONADOS } = await import('./blog-relacionados.mjs');
 const recibe = {};

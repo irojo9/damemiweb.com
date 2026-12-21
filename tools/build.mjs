@@ -2,7 +2,7 @@
 /**
  * Generador del sitio damemiweb.com.
  *
- * El repositorio ES el artefacto que despliega Cloudflare Pages: no hay paso de
+ * El repositorio ES el artefacto que despliega GitHub Pages: no hay paso de
  * compilación en el hosting. Por eso este script reescribe los .html EN EL SITIO
  * y el resultado se commitea. Es idempotente: ejecutarlo dos veces da el mismo
  * árbol.
@@ -27,6 +27,7 @@ import * as nuevosSectores from './sectores-nuevos.mjs';
 import { PORTFOLIO, todasLasWebs } from './proyectos-data.mjs';
 import { bloqueCiudad, bloqueSectorCiudad } from './contenido-local.mjs';
 import { bloqueRelacionados } from './blog-relacionados.mjs';
+import { redirecciones, paginaRedireccion } from './redirecciones.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -49,7 +50,9 @@ function listarHtml() {
   const out = [];
   for (const f of fs.readdirSync(ROOT)) if (f.endsWith('.html')) out.push(f);
   for (const f of fs.readdirSync(path.join(ROOT, 'blog'))) if (f.endsWith('.html')) out.push('blog/' + f);
-  return out.sort();
+  // Las páginas de redirección no son contenido: ni cabecera, ni sitemap, ni enlaces.
+  const redir = new Set(redirecciones().map(r => r.fichero));
+  return out.filter(f => !redir.has(f)).sort();
 }
 
 /** Ruta pública canónica de un fichero: index.html -> /, blog/x.html -> /blog/x */
@@ -844,6 +847,8 @@ function main() {
     escribir(file, html);
     if (esIndexable(file, html)) indexables.push(file);
   }
+
+  for (const { fichero, destino } of redirecciones()) escribir(fichero, paginaRedireccion(destino));
 
   actualizarDmwJs();
   const htmlDe = f => pendientes.get(f) ?? fs.readFileSync(path.join(ROOT, f), 'utf8');
