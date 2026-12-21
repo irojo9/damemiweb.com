@@ -185,6 +185,13 @@ for (const f of HTML) {
 rotos.length ? mal(`${rotos.length} enlaces internos rotos`, [...new Set(rotos)]) : ok('ningún enlace interno roto');
 anclasRotas.length ? mal(`${anclasRotas.length} anclas rotas`, [...new Set(anclasRotas)]) : ok('ninguna ancla rota');
 
+const { RELACIONADOS } = await import('./blog-relacionados.mjs');
+const recibe = {};
+for (const f of HTML) if (/^blog\/(?!index)/.test(f)) recibe[f.slice(5, -5)] = 0;
+for (const [de, a] of Object.entries(RELACIONADOS)) for (const x of new Set(a)) if (x !== de && x in recibe) recibe[x]++;
+const flojos = Object.entries(recibe).filter(([, n]) => n < 3).map(([s, n]) => `blog/${s}: ${n}`);
+flojos.length ? mal(`${flojos.length} artículos con menos de 3 enlaces en "Sigue leyendo"`, flojos) : ok('cada artículo recibe al menos 3 enlaces desde "Sigue leyendo"');
+
 // --- 5. Sitio al día respecto a la config -------------------------------------
 console.log('\n5. Sincronía con site.config.json');
 const { execSync } = await import('node:child_process');

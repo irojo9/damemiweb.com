@@ -457,8 +457,9 @@ ${L.faqs.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${esc(a)
 
   const url = `${cfg.site.domain}/${L.slug}`;
   return pagina(cfg, {
-    titulo: `${titulo} — ${cfg.web.priceFull} | ${cfg.site.brand}`,
-    descripcion: `${titulo} por ${cfg.web.priceFull}, pago único. Diseño a medida, dominio, SEO local y botón de WhatsApp. Online en ${cfg.entrega.short}.${webs.length ? ` Mira ${webs.length === 1 ? 'el trabajo real' : `${webs.length} trabajos reales`} del sector.` : ''}`,
+    // Sin la marca cuando no cabe: Google corta los títulos hacia los 60-65 caracteres.
+    titulo: (t => t.length > 65 ? `${titulo}: ${cfg.web.priceFull}` : t)(`${titulo} — ${cfg.web.priceFull} | ${cfg.site.brand}`),
+    descripcion: `${titulo} por ${cfg.web.priceFull}, pago único. Dominio y SEO local incluidos. Online en ${cfg.entrega.short}.${webs.length ? ` Mira ${webs.length === 1 ? 'el trabajo real' : `${webs.length} trabajos reales`} del sector.` : ''}`,
     ruta: '/' + L.slug,
     jsonld: {
       '@context': 'https://schema.org',

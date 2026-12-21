@@ -39,7 +39,7 @@ node tools/check.mjs      # comprobaciones antes de publicar
 | El portfolio de la home o la franja "Otros servicios" (y `DESTACADAS`, las webs fijas de la home) | `tools/portfolio.mjs` | `node tools/build.mjs` |
 | Las capturas del portfolio de la home | nada: las hace el workflow *Capturas del portfolio* (o `node tools/capturas.mjs` en local, con Playwright) | se commitean solas |
 | El contenido local de las páginas de ciudad y sector×ciudad (barrios, municipios, idioma, claves del sector, dudas) | `tools/contenido-local.mjs` | `node tools/build.mjs` |
-| Los tres artículos de "Sigue leyendo" al final de cada post | `tools/blog-relacionados.mjs` | `node tools/build.mjs` |
+| Los artículos de "Sigue leyendo" al final de cada post | `tools/blog-relacionados.mjs` | `node tools/build.mjs` |
 | El texto propio de una página concreta | ese `.html` | `node tools/build.mjs` |
 | Iconos, `theme-color`, manifest, `og:site_name` y la carga diferida de Analytics (el `<head>` común) | `cabeza()` en `tools/partials.mjs` | `node tools/build.mjs` |
 | Animaciones comunes (transición entre páginas, barra de progreso, revelados, contadores) | CSS en `headerCSS()` de `tools/partials.mjs` y `initReveal`/`initContadores` en `dmw.js` | `node tools/build.mjs` |
