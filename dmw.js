@@ -5,7 +5,6 @@
   var CFG = {"ga4":"G-B27EE57BLZ","phone":"+34662549694","price":"250€","priceFull":"250€ + IVA","entregaHoras":72,"proyectos":111,"resenas":83,"adsId":"AW-18304190974","adsWhatsapp":"eUxfCMbYtcYdEP6Tj5hE","adsTelefono":"","adsId2":"AW-18626774303","adsWhatsapp2":"HDX0CLLXxtAdEJ-K-LFF"};
   /* /dmw:config */
 
-  var GA_ID = CFG.ga4;
   /* Google Ads: id de cuenta (AW-...) y etiquetas de conversion, desde site.config.json.
      Si estan vacios no se envia nada a Google Ads. */
   var ADS_ID = CFG.adsId || '';
@@ -117,18 +116,34 @@
     });
   }
 
-  /* 1. Respetar rechazo previo de cookies */
-  try {
-    if (localStorage.getItem('cookie-consent') === 'rejected') {
-      window['ga-disable-' + GA_ID] = true;
-      if (ADS_ID) window['ga-disable-' + ADS_ID] = true;
-      if (ADS_ID2) window['ga-disable-' + ADS_ID2] = true;
-    }
-  } catch (e) {}
+  /* 1. Medicion (Analytics y Google Ads): solo con las cookies aceptadas.
+     window.gtag no existe hasta entonces, asi que track() no envia nada. */
+  function configurarAds() {
+    if (typeof window.gtag !== 'function') return;
+    if (ADS_ID) window.gtag('config', ADS_ID);
+    if (ADS_ID2) window.gtag('config', ADS_ID2);
+  }
+  configurarAds();
 
-  /* 1b. Etiqueta de Google Ads: usa el mismo gtag.js que Analytics */
-  if (ADS_ID && typeof window.gtag === 'function') window.gtag('config', ADS_ID);
-  if (ADS_ID2 && typeof window.gtag === 'function') window.gtag('config', ADS_ID2);
+  /* Al rechazar o retirar el permiso se borran las cookies de Google. */
+  function borrarCookiesGoogle() {
+    var dominio = location.hostname.split('.').slice(-2).join('.');
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (!/^(_ga|_gcl|_gid|_gat)/.test(n)) return;
+      ['', ';domain=' + location.hostname, ';domain=.' + dominio].forEach(function (d) {
+        document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d;
+      });
+    });
+  }
+
+  /* Boton "Cambiar mi decision" de /cookies: olvida la eleccion y vuelve a preguntar. */
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-cambiar-cookies]')) return;
+    try { localStorage.removeItem('cookie-consent'); } catch (err) {}
+    borrarCookiesGoogle();
+    location.reload();
+  });
 
   /* 2. Inyectar banner de cookies si no existe en la página */
   function initCookieBanner() {
@@ -160,13 +175,12 @@
 
     bar.querySelector('.cb-a').addEventListener('click', function () {
       try { localStorage.setItem('cookie-consent', 'accepted'); } catch (e) {}
+      if (typeof window.dmwMedir === 'function' && typeof window.gtag !== 'function') { window.dmwMedir(); configurarAds(); }
       bar.classList.remove('show');
     });
     bar.querySelector('.cb-r').addEventListener('click', function () {
       try { localStorage.setItem('cookie-consent', 'rejected'); } catch (e) {}
-      window['ga-disable-' + GA_ID] = true;
-      if (ADS_ID) window['ga-disable-' + ADS_ID] = true;
-      if (ADS_ID2) window['ga-disable-' + ADS_ID2] = true;
+      borrarCookiesGoogle();
       bar.classList.remove('show');
     });
 

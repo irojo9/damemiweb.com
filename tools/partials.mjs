@@ -162,8 +162,17 @@ export function cabeza(html) {
     html = html.replace(/<meta property="og:type"[^>]*>/, m => `<meta property="og:site_name" content="Dame mi web"/>\n${m}`);
   }
 
-  html = html.replace(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=([A-Z0-9-]+)"><\/script>/,
-    (_, id) => `<script>addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s)})})</script>`);
+  // Analytics y Google Ads: gtag.js solo se descarga si el visitante ha
+  // aceptado las cookies. Sin aceptación no existe window.gtag y dmw.js no mide
+  // nada; al pulsar "Aceptar", dmw.js llama a dmwMedir(). En /whatsapp (landing
+  // de anuncios) carga en el acto; en el resto, en diferido.
+  html = html.replace(
+    /<script(?: async src="|>[^<]*?)https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=(G-[A-Z0-9]+)[^<]*<\/script>(?:\s*<script>window\.dataLayer=[^<]*<\/script>)?/,
+    (_, id) => {
+      const enElActo = /rel="canonical" href="[^"]*\/whatsapp"/.test(html);
+      const cargar = enElActo ? 'f()' : "document.readyState==='complete'?f():addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})";
+      return `<script>window.dmwMedir=function(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${id}');function f(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s)}${cargar}};try{if(localStorage.getItem('cookie-consent')==='accepted')dmwMedir()}catch(e){}</script>`;
+    });
 
   // Prefetch especulativo: al apuntar a un enlace interno el navegador trae el
   // HTML a la caché y la navegación es casi instantánea. Solo prefetch, nunca
