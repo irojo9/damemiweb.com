@@ -75,7 +75,7 @@ ${tarjetas}
 
   return pagina(cfg, {
     titulo: `Páginas web por sector — ${cfg.web.priceFull} | ${cfg.site.brand}`,
-    descripcion: `Índice de las ${SECTORES.length} páginas de sector de ${cfg.site.brand}: fontaneros, electricistas, peluquerías, restaurantes, abogados y más. Web profesional por ${cfg.web.priceFull}, online en ${cfg.entrega.short}.`,
+    descripcion: `Índice de las ${SECTORES.length} páginas de sector de ${cfg.site.brand}: fontaneros, electricistas, peluquerías, abogados y más. Web profesional por ${cfg.web.priceFull}, online en ${cfg.entrega.short}.`,
     ruta: '/sectores',
     jsonld: {
       '@context': 'https://schema.org',
@@ -156,7 +156,7 @@ export function auditorias(cfg) {
 </section>`;
 
   return pagina(cfg, {
-    titulo: `Auditoría SEO ${cfg.auditoriaSeo.priceFull} y auditoría de redes ${cfg.auditoriaRrss.priceFull} | ${cfg.site.brand}`,
+    titulo: `Auditoría SEO y de redes sociales desde ${cfg.auditoriaRrss.priceFull} | ${cfg.site.brand}`,
     descripcion: `Auditoría SEO por ${cfg.auditoriaSeo.priceFull} y auditoría de Instagram y TikTok por ${cfg.auditoriaRrss.priceFull}. Informe PDF con plan de acción priorizado. Pago único, sin cuotas.`,
     ruta: '/auditorias',
     jsonld: {
@@ -248,8 +248,8 @@ export function marketing(cfg) {
 </section>`;
 
   return pagina(cfg, {
-    titulo: `Gestión de redes sociales y campañas desde ${cfg.rrss.priceFull} | ${cfg.site.brand}`,
-    descripcion: `Gestión de Instagram y TikTok por ${cfg.rrss.priceFull} y campañas de Google Ads o Meta Ads por ${cfg.campanas.priceFull} de gestión. Pack conjunto por ${cfg.packRrssCampanas.priceFull}. Sin permanencia.`,
+    titulo: `Gestión de redes y campañas desde ${cfg.rrss.priceFull} | ${cfg.site.brand}`,
+    descripcion: `Gestión de Instagram y TikTok por ${cfg.rrss.priceFull} y campañas de Google o Meta Ads por ${cfg.campanas.priceFull}. Pack conjunto: ${cfg.packRrssCampanas.priceFull}. Sin permanencia.`,
     ruta: '/marketing',
     jsonld: {
       '@context': 'https://schema.org',

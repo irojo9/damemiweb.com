@@ -112,7 +112,7 @@ html.dmw-intro-on .dmw-brand .dmw-logo{opacity:0}
   <div class="sk">Pulsa para saltar</div>
 </div>
 <script>(function(){var d=document.getElementById('dmw-intro'),h=document.documentElement,K='dmw-intro';
-try{if(sessionStorage.getItem(K)||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)){d.remove();return}sessionStorage.setItem(K,'1')}catch(e){d.remove();return}
+try{if(localStorage.getItem(K)||/[?&](gclid|gbraid|wbraid|utm_medium=(cpc|ppc|paid))/i.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)){d.remove();return}localStorage.setItem(K,'1')}catch(e){d.remove();return}
 h.classList.add('dmw-intro-on');
 var sp=d.querySelector('.sp'),f='';for(var i=0;i<18;i++){var a=-Math.PI*(.05+Math.random()*1.25),r=60+Math.random()*130;f+='<i style="--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r).toFixed(0)+'px;--d:'+(.92+Math.random()*.12).toFixed(2)+'s;--t:'+(.7+Math.random()*.5).toFixed(2)+'s"></i>'}sp.innerHTML=f;
 var done=0,ts=[];function T(fn,ms){ts.push(setTimeout(fn,ms))}
@@ -162,8 +162,17 @@ export function cabeza(html) {
     html = html.replace(/<meta property="og:type"[^>]*>/, m => `<meta property="og:site_name" content="Dame mi web"/>\n${m}`);
   }
 
-  html = html.replace(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=([A-Z0-9-]+)"><\/script>/,
-    (_, id) => `<script>addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s)})})</script>`);
+  // Analytics y Google Ads: gtag.js solo se descarga si el visitante ha
+  // aceptado las cookies. Sin aceptación no existe window.gtag y dmw.js no mide
+  // nada; al pulsar "Aceptar", dmw.js llama a dmwMedir(). En /whatsapp (landing
+  // de anuncios) carga en el acto; en el resto, en diferido.
+  html = html.replace(
+    /<script(?: async src="|>[^<]*?)https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=(G-[A-Z0-9]+)[^<]*<\/script>(?:\s*<script>window\.dataLayer=[^<]*<\/script>)?/,
+    (_, id) => {
+      const enElActo = /rel="canonical" href="[^"]*\/whatsapp"/.test(html);
+      const cargar = enElActo ? 'f()' : "document.readyState==='complete'?f():addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})";
+      return `<script>window.dmwMedir=function(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${id}');function f(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s)}${cargar}};try{if(localStorage.getItem('cookie-consent')==='accepted')dmwMedir()}catch(e){}</script>`;
+    });
 
   // Prefetch especulativo: al apuntar a un enlace interno el navegador trae el
   // HTML a la caché y la navegación es casi instantánea. Solo prefetch, nunca
@@ -269,7 +278,7 @@ export function headerCSS() {
 
 export function header(cfg) {
   const ch = icon('chevron-down', { size: 15 });
-  const wa = waLink(cfg, `Hola, quiero mi web por ${cfg.web.priceFull}.`, 'header', 'dmw-cta');
+  const wa = waLink(cfg, `Hola, quiero mi web por ${cfg.web.priceFull}.`, 'header', 'dmw-cta', ' aria-label="Pedir mi web por WhatsApp"');
 
   const servicios = [
     ['/#servicios', 'Servicios — qué incluye', true],
@@ -353,7 +362,7 @@ export function footerCSS() {
 .dmw-ft ul a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .15s}
 .dmw-ft ul a:hover{color:#fff}
 .dmw-ft-bot{border-top:1px solid #1F1F1F;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.dmw-ft-bot p{font-size:13px;font-weight:300;color:rgba(255,255,255,.4);margin:0}
+.dmw-ft-bot p{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);margin:0}
 .dmw-ft-soc{display:flex;gap:8px}
 .dmw-ft-soc a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid #262626;color:rgba(255,255,255,.6);text-decoration:none;transition:all .15s}
 .dmw-ft-soc a:hover{color:#fff;border-color:#7FA3F5}

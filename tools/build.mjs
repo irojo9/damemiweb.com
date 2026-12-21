@@ -14,6 +14,7 @@
  * mano un precio, un contador de proyectos, una valoración ni un plazo.
  */
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { header, footer, waLink, cabeza } from './partials.mjs';
@@ -24,6 +25,8 @@ import * as nuevas from './paginas-nuevas.mjs';
 import * as portfolio from './portfolio.mjs';
 import * as nuevosSectores from './sectores-nuevos.mjs';
 import { PORTFOLIO, todasLasWebs } from './proyectos-data.mjs';
+import { bloqueCiudad, bloqueSectorCiudad } from './contenido-local.mjs';
+import { bloqueRelacionados } from './blog-relacionados.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -633,7 +636,7 @@ function esIndexable(file, html) {
   return true;
 }
 
-function generarSitemap(paginas) {
+function generarSitemap(paginas, fechas = {}) {
   const prioridad = f => {
     if (f === 'index.html') return ['1.0', 'weekly'];
     if (['precios.html', 'proyectos.html', 'sectores.html', 'sobre-nosotros.html', 'preguntas-frecuentes.html', 'comparativa.html'].includes(f)) return ['0.9', 'monthly'];
@@ -644,7 +647,7 @@ function generarSitemap(paginas) {
   };
   const urls = paginas.map(f => {
     const [p, cf] = prioridad(f);
-    return `  <url><loc>${urlDe(f)}</loc><lastmod>${cfg.site.lastUpdated}</lastmod><changefreq>${cf}</changefreq><priority>${p}</priority></url>`;
+    return `  <url><loc>${urlDe(f)}</loc><lastmod>${fechas[f] || cfg.site.lastUpdated}</lastmod><changefreq>${cf}</changefreq><priority>${p}</priority></url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generado por tools/build.mjs desde site.config.json. No editar a mano. -->
@@ -728,6 +731,81 @@ function generarPaginas() {
 // main
 // ---------------------------------------------------------------------------
 
+
+// ---------------------------------------------------------------------------
+// Contenido local propio de cada página de ciudad y de sector×ciudad
+// (tools/contenido-local.mjs), antes de las preguntas frecuentes.
+// ---------------------------------------------------------------------------
+
+function contenidoLocal(html, file) {
+  let contenido = null;
+  const mc = file.match(/^diseno-web-([a-z-]+)\.html$/);
+  if (mc) {
+    const conPagina = SECTORES.filter(s => fs.existsSync(path.join(ROOT, `${s.slug}-${mc[1]}.html`)));
+    contenido = bloqueCiudad(mc[1], conPagina);
+  } else {
+    const ciudad = ciudadDe(file);
+    if (ciudad) {
+      const sector = SECTORES.find(s => file === `${s.slug}-${ciudad}.html`);
+      if (sector) contenido = bloqueSectorCiudad(sector.slug, sector.label, ciudad);
+    }
+  }
+  if (!contenido) return html;
+
+  const marca = '<!--dmw:local-->', cierre = '<!--/dmw:local-->';
+  const envuelto = `${marca}\n${contenido}\n${cierre}\n`;
+  if (html.includes(marca)) {
+    return html.replace(new RegExp(`${marca}[\\s\\S]*?${cierre}\\n?`), () => envuelto);
+  }
+  // Primera vez: justo antes de la sección de preguntas frecuentes.
+  const faq = html.indexOf('>FAQ</div>');
+  if (faq < 0) { avisos.push(`${file}: sin sección FAQ donde insertar el contenido local`); return html; }
+  const inicio = html.lastIndexOf('<section', faq);
+  return html.slice(0, inicio) + envuelto + '\n' + html.slice(inicio);
+}
+
+/** Título de un artículo del blog leído de su <h1>, o null si no existe. */
+function tituloPost(slug) {
+  const abs = path.join(ROOT, 'blog', slug + '.html');
+  if (!fs.existsSync(abs)) { avisos.push(`blog-relacionados: no existe blog/${slug}.html`); return null; }
+  const h1 = fs.readFileSync(abs, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  return h1 ? h1[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : null;
+}
+
+function relacionadosBlog(html, file) {
+  const m = file.match(/^blog\/([a-z0-9-]+)\.html$/);
+  if (!m || m[1] === 'index') return html;
+  const contenido = bloqueRelacionados(m[1], tituloPost);
+  if (!contenido) return html;
+  const marca = '<!--dmw:leer-->', cierre = '<!--/dmw:leer-->';
+  const envuelto = `${marca}\n${contenido}\n${cierre}\n`;
+  if (html.includes(marca)) return html.replace(new RegExp(`${marca}[\\s\\S]*?${cierre}\\n?`), () => envuelto);
+  const pie = html.indexOf('<!--dmw:footer-->');
+  if (pie < 0) { avisos.push(`${file}: sin pie donde insertar "Más artículos"`); return html; }
+  return html.slice(0, pie) + envuelto + html.slice(pie);
+}
+
+/**
+ * Fecha de última modificación real de cada página, para el <lastmod> del
+ * sitemap. Se guarda en tools/lastmod.json junto con un hash del HTML: la
+ * fecha solo avanza (a la de hoy) cuando el contenido de la página cambia.
+ * Así build.mjs sigue siendo idempotente y --check no falla al cambiar de día.
+ */
+function fechasModificacion(paginas, htmlDe) {
+  const rel = 'tools/lastmod.json';
+  const abs = path.join(ROOT, rel);
+  const antes = fs.existsSync(abs) ? JSON.parse(fs.readFileSync(abs, 'utf8')) : {};
+  const hoy = new Date().toISOString().slice(0, 10);
+  const reg = {};
+  for (const f of [...paginas].sort()) {
+    const hash = crypto.createHash('sha1').update(htmlDe(f)).digest('hex').slice(0, 12);
+    const previo = antes[f];
+    reg[f] = previo && previo.hash === hash ? previo : { hash, fecha: hoy };
+  }
+  escribir(rel, JSON.stringify(reg, null, 1) + '\n');
+  return Object.fromEntries(Object.entries(reg).map(([f, v]) => [f, v.fecha]));
+}
+
 function main() {
   const total = todasLasWebs().length;
   if (total !== cfg.proyectos.count) {
@@ -754,6 +832,8 @@ function main() {
     html = valoresOficiales(html);
     html = contadoresProyectos(html, file);
     html = enlacesSectorCiudad(html, file);
+    html = contenidoLocal(html, file);
+    html = relacionadosBlog(html, file);
     html = inyectarChrome(html, file);
     html = inyectarScriptChrome(html, file);
     html = marcarWhatsApp(html, file);
@@ -766,7 +846,8 @@ function main() {
   }
 
   actualizarDmwJs();
-  escribir('sitemap.xml', generarSitemap(indexables));
+  const htmlDe = f => pendientes.get(f) ?? fs.readFileSync(path.join(ROOT, f), 'utf8');
+  escribir('sitemap.xml', generarSitemap(indexables, fechasModificacion(indexables, htmlDe)));
   actualizarRobots();
 
   for (const rel of ['llms.txt', 'llms-full.txt', '_headers', '_redirects']) {

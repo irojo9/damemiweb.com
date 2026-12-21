@@ -5,7 +5,6 @@
   var CFG = {"ga4":"G-B27EE57BLZ","phone":"+34662549694","price":"250€","priceFull":"250€ + IVA","entregaHoras":72,"proyectos":111,"resenas":83,"adsId":"AW-18304190974","adsWhatsapp":"eUxfCMbYtcYdEP6Tj5hE","adsTelefono":"","adsId2":"AW-18626774303","adsWhatsapp2":"HDX0CLLXxtAdEJ-K-LFF"};
   /* /dmw:config */
 
-  var GA_ID = CFG.ga4;
   /* Google Ads: id de cuenta (AW-...) y etiquetas de conversion, desde site.config.json.
      Si estan vacios no se envia nada a Google Ads. */
   var ADS_ID = CFG.adsId || '';
@@ -117,18 +116,34 @@
     });
   }
 
-  /* 1. Respetar rechazo previo de cookies */
-  try {
-    if (localStorage.getItem('cookie-consent') === 'rejected') {
-      window['ga-disable-' + GA_ID] = true;
-      if (ADS_ID) window['ga-disable-' + ADS_ID] = true;
-      if (ADS_ID2) window['ga-disable-' + ADS_ID2] = true;
-    }
-  } catch (e) {}
+  /* 1. Medicion (Analytics y Google Ads): solo con las cookies aceptadas.
+     window.gtag no existe hasta entonces, asi que track() no envia nada. */
+  function configurarAds() {
+    if (typeof window.gtag !== 'function') return;
+    if (ADS_ID) window.gtag('config', ADS_ID);
+    if (ADS_ID2) window.gtag('config', ADS_ID2);
+  }
+  configurarAds();
 
-  /* 1b. Etiqueta de Google Ads: usa el mismo gtag.js que Analytics */
-  if (ADS_ID && typeof window.gtag === 'function') window.gtag('config', ADS_ID);
-  if (ADS_ID2 && typeof window.gtag === 'function') window.gtag('config', ADS_ID2);
+  /* Al rechazar o retirar el permiso se borran las cookies de Google. */
+  function borrarCookiesGoogle() {
+    var dominio = location.hostname.split('.').slice(-2).join('.');
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (!/^(_ga|_gcl|_gid|_gat)/.test(n)) return;
+      ['', ';domain=' + location.hostname, ';domain=.' + dominio].forEach(function (d) {
+        document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d;
+      });
+    });
+  }
+
+  /* Boton "Cambiar mi decision" de /cookies: olvida la eleccion y vuelve a preguntar. */
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-cambiar-cookies]')) return;
+    try { localStorage.removeItem('cookie-consent'); } catch (err) {}
+    borrarCookiesGoogle();
+    location.reload();
+  });
 
   /* 2. Inyectar banner de cookies si no existe en la página */
   function initCookieBanner() {
@@ -139,33 +154,33 @@
 
     var css = '#dmw-cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:rgba(14,14,14,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #2A2A2A;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;transform:translateY(100%);transition:transform .5s cubic-bezier(.16,1,.3,1);font-family:\'DM Sans\',system-ui,sans-serif}'
       + '#dmw-cookie-banner.show{transform:translateY(0)}'
-      + '#dmw-cookie-banner .cb-t{font-size:13px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.55;flex:1;min-width:260px}'
+      + '#dmw-cookie-banner .cb-t{font-size:13px;font-weight:300;color:rgba(255,255,255,.72);line-height:1.55;flex:1;min-width:260px}'
       + '#dmw-cookie-banner .cb-t a{color:#7FA3F5}'
       + '#dmw-cookie-banner .cb-btns{display:flex;gap:8px}'
       + '#dmw-cookie-banner button{padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;transition:all .15s}'
-      + '#dmw-cookie-banner .cb-r{background:transparent;border:1px solid #2A2A2A;color:rgba(255,255,255,.55)}'
+      + '#dmw-cookie-banner .cb-r{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:500}'
       + '#dmw-cookie-banner .cb-r:hover{border-color:#8C8C8C;color:#fff}'
-      + '#dmw-cookie-banner .cb-a{background:#7FA3F5;color:#0E0E0E;border:none;font-weight:500}'
-      + '#dmw-cookie-banner .cb-a:hover{opacity:.88}';
+      + '#dmw-cookie-banner .cb-a{background:#7FA3F5;color:#0E0E0E;border:1px solid #7FA3F5;font-weight:500}'
+      + '#dmw-cookie-banner .cb-a:hover{opacity:.88}'
+      + '@media(max-width:640px){#dmw-cookie-banner{padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}#dmw-cookie-banner .cb-t{font-size:12.5px;line-height:1.4;flex:1 1 100%;margin:0}#dmw-cookie-banner .cb-btns{width:100%}#dmw-cookie-banner button{flex:1}}';
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
 
     var bar = document.createElement('div');
     bar.id = 'dmw-cookie-banner';
-    bar.innerHTML = '<p class="cb-t">Usamos cookies propias y de terceros (Google Analytics y Google Ads) para analizar el tráfico y medir nuestros anuncios. <a href="/cookies">Política de cookies</a></p>'
+    bar.innerHTML = '<p class="cb-t">Usamos cookies propias y de terceros (Google Analytics y Google Ads) para analizar visitas y medir anuncios. <a href="/cookies">Política de cookies</a></p>'
       + '<div class="cb-btns"><button class="cb-r">Rechazar</button><button class="cb-a">Aceptar</button></div>';
     document.body.appendChild(bar);
 
     bar.querySelector('.cb-a').addEventListener('click', function () {
       try { localStorage.setItem('cookie-consent', 'accepted'); } catch (e) {}
+      if (typeof window.dmwMedir === 'function' && typeof window.gtag !== 'function') { window.dmwMedir(); configurarAds(); }
       bar.classList.remove('show');
     });
     bar.querySelector('.cb-r').addEventListener('click', function () {
       try { localStorage.setItem('cookie-consent', 'rejected'); } catch (e) {}
-      window['ga-disable-' + GA_ID] = true;
-      if (ADS_ID) window['ga-disable-' + ADS_ID] = true;
-      if (ADS_ID2) window['ga-disable-' + ADS_ID2] = true;
+      borrarCookiesGoogle();
       bar.classList.remove('show');
     });
 
