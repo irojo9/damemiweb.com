@@ -269,7 +269,7 @@ export function headerCSS() {
 
 export function header(cfg) {
   const ch = icon('chevron-down', { size: 15 });
-  const wa = waLink(cfg, `Hola, quiero mi web por ${cfg.web.priceFull}.`, 'header', 'dmw-cta');
+  const wa = waLink(cfg, `Hola, quiero mi web por ${cfg.web.priceFull}.`, 'header', 'dmw-cta', ' aria-label="Pedir mi web por WhatsApp"');
 
   const servicios = [
     ['/#servicios', 'Servicios — qué incluye', true],
