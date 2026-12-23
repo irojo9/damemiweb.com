@@ -119,7 +119,7 @@
     "Están implementados y desactivados. Para aplicar uno: poner su interruptor",
     "a true y ejecutar `node tools/build.mjs`. Volver a false lo deshace.",
     "",
-    "1. eliminarEcosistemaSeo — retira la sección 'Ecosistema de Autoridad SEO'",
+    "1. eliminarEcosistemaSeo — ACTIVADO en diciembre de 2026. Retira la sección 'Ecosistema de Autoridad SEO'",
     "   de la home. Motivo del encargo: una red de sitios satélite enlazando al",
     "   cliente va contra las directrices de enlaces de Google.",
     "",
@@ -131,7 +131,7 @@
     "   vacía, activar el interruptor dejaría las 69 páginas en noindex."
   ],
   "fase4": {
-    "eliminarEcosistemaSeo": false,
+    "eliminarEcosistemaSeo": true,
     "noindexCiudades": false
   },
   "ciudadesIndexables": []
