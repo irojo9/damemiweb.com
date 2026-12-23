@@ -34,6 +34,7 @@ node tools/check.mjs      # comprobaciones antes de publicar
 | Un icono | `tools/icons.mjs` | `node tools/build.mjs` |
 | La lista de sectores o ciudades | `tools/data.mjs` | `node tools/build.mjs` |
 | Las webs del portfolio (`/proyectos`), por sector | `tools/proyectos-data.mjs` y `proyectos.count` en `site.config.json` | `node tools/build.mjs` |
+| En qué ciudad trabaja cada cliente (sale en las páginas de ciudad) | `tools/ubicaciones.mjs` | `node tools/build.mjs` |
 | Las landings de sector generadas (cerrajeros, climatización, pintores…) | `tools/sectores-nuevos.mjs` | `node tools/build.mjs` |
 | `/sectores`, `/auditorias`, `/marketing`, `/aviso-legal` | `tools/paginas-nuevas.mjs` | `node tools/build.mjs` |
 | El portfolio de la home o la franja "Otros servicios" (y `DESTACADAS`, las webs fijas de la home) | `tools/portfolio.mjs` | `node tools/build.mjs` |

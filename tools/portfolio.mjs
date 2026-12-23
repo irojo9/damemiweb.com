@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PORTFOLIO } from './proyectos-data.mjs';
+import { UBICACIONES } from './ubicaciones.mjs';
 
 export const DIR_CAPTURAS = 'proyectos-capturas';
 export const ANCHO = 640;
@@ -120,7 +121,10 @@ export function escaparate(html, file, root) {
   const re = [marca, ...cajas].find(r => r.test(html));
   if (!re) return html;
   const propias = POR_OFICIO.find(([r]) => r.test(file));
-  const lista = (propias ? propias[1] : GENERALES).filter(d => fs.existsSync(path.join(root, DIR_CAPTURAS, d + '.webp')));
+  const hay = (propias ? propias[1] : GENERALES).filter(d => fs.existsSync(path.join(root, DIR_CAPTURAS, d + '.webp')));
+  // Si algún cliente trabaja en la ciudad de la página, se enseña ese.
+  const deAqui = hay.filter(d => UBICACIONES[d]?.paginas.some(c => file.endsWith(`-${c}.html`)));
+  const lista = deAqui.length ? deAqui : hay;
   const n = [...file].reduce((a, c) => a + c.charCodeAt(0), 0);
   const dom = lista[n % lista.length];
   const web = leerProyectos().flatMap(b => b.proyectos.map(p => ({ ...p, sector: b.sector }))).find(p => dominio(p.url) === dom);

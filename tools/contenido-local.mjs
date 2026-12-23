@@ -15,6 +15,9 @@
  * preguntas frecuentes. Lo genera tools/build.mjs; no editar en el HTML.
  */
 
+import { todasLasWebs } from './proyectos-data.mjs';
+import { UBICACIONES } from './ubicaciones.mjs';
+
 // ---------------------------------------------------------------------------
 // Ciudades
 // ---------------------------------------------------------------------------
@@ -270,6 +273,10 @@ const CSS = `<style>
 .dmw-loc .links{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
 .dmw-loc .links a{font-size:14px;color:#F2F5FC;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(127,163,245,.6)}
 .dmw-loc .links a:hover{color:#7FA3F5}
+.dmw-loc .tr{list-style:none;margin:8px 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dmw-loc .tr a{display:block;height:100%;padding:16px 18px;border-radius:6px;border-top:6px solid #FFD02F;background:#fff;color:#0A1230;text-decoration:none}
+.dmw-loc .tr b{display:block;font-size:16px;margin-bottom:4px}.dmw-loc .tr span{display:block;font-size:14px;color:#46506B}
+.dmw-loc .tr a:hover b{text-decoration:underline}
 @media(max-width:640px){.dmw-loc{padding:56px 0}}
 </style>`;
 
@@ -290,6 +297,16 @@ function parrafoIdioma(c) {
   return partes.join(' ');
 }
 
+/** Webs de clientes que trabajan en esa ciudad; con `landing`, solo las de ese sector. */
+function trabajos(ciudadSlug, titulo, landing) {
+  const webs = todasLasWebs()
+    .map(w => ({ ...w, u: UBICACIONES[w.url.replace(/^https?:\/\/(www\.)?/, '')] }))
+    .filter(w => w.u?.paginas.includes(ciudadSlug) && (!landing || w.landing === landing));
+  if (!webs.length) return '';
+  return `<h3>${esc(titulo)}</h3>
+    <ul class="tr">${webs.map(w => `<li><a href="${w.url}" target="_blank" rel="noopener"><b>${esc(w.nombre)}</b><span>${esc(w.sub)}</span><span>${esc(w.u.lugar)}</span></a></li>`).join('')}</ul>`;
+}
+
 /** Bloque para una página de ciudad (diseno-web-X). */
 export function bloqueCiudad(ciudadSlug, sectoresConPagina) {
   const c = CIUDAD_LOCAL[ciudadSlug];
@@ -308,6 +325,7 @@ export function bloqueCiudad(ciudadSlug, sectoresConPagina) {
       <div class="lc"><h3>Área de ${esc(nombre)}</h3><p>${esc(lista(c.entorno))}. Si das servicio fuera de la ciudad, la web lo dice para no perder esos clientes.</p></div>
       ${idioma ? `<div class="lc"><h3>Idiomas</h3><p>${esc(idioma)}</p></div>` : `<div class="lc"><h3>Tu ficha de Google</h3><p>La web y la ficha de Google Business deben repetir el mismo nombre, dirección y teléfono. Si no coinciden, Google confía menos en las dos.</p></div>`}
     </div>
+    ${trabajos(ciudadSlug, `Clientes nuestros que trabajan en ${nombre} y su zona`)}
     ${enlaces ? `<h3>Webs por sector en ${esc(nombre)}</h3><div class="links">${enlaces}</div>` : ''}
   </div>
 </section>`;
@@ -332,6 +350,7 @@ export function bloqueSectorCiudad(sectorSlug, sectorLabel, ciudadSlug) {
     <div class="lg">
       ${s.claves.map(([t, p]) => `<div class="lc"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('\n      ')}
     </div>
+    ${trabajos(ciudadSlug, `Clientes nuestros de este sector que trabajan en ${nombre} y su zona`, sectorSlug)}
     <h3>Así te buscan en ${esc(nombre)}</h3>
     <p class="lead">${esc(parrafoEntorno(c, s.quien))}${idioma ? ' ' + esc(idioma) : ''}</p>
     <ul class="qs" aria-label="Búsquedas habituales">
