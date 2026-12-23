@@ -49,10 +49,10 @@ export function bloqueRelacionados(slug, titulo) {
   return `<style>
 /* Enlaces dentro del texto: subrayados, para que no dependan solo del color. */
 :is(p,li)>a:not([class]):not([style]):not(:is(header,footer,nav,.dmw-ft,.dmw-mob,.related) *){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.dmw-leer{max-width:740px;margin:48px auto 0;padding:0 24px;font-family:var(--sans,'DM Sans',system-ui,sans-serif)}
-.dmw-leer h2{font-family:var(--serif,'Fraunces',Georgia,serif);font-size:24px;font-weight:600;color:#0E0E0E;margin:0 0 16px}
+.dmw-leer{max-width:740px;margin:48px auto;padding:28px 24px;background:#F2F5FC;border-radius:12px;font-family:var(--sans,'DM Sans',system-ui,sans-serif)}
+.dmw-leer h2{font-family:var(--serif,'Archivo','Archivo Reserva',Arial,sans-serif);font-size:24px;font-weight:600;color:#0A1230;margin:0 0 16px}
 .dmw-leer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.dmw-leer a{display:block;padding:16px 20px;border:1px solid #E4E4E4;border-radius:12px;background:#fff;color:#0E0E0E;font-size:16px;font-weight:500;line-height:1.4;text-decoration:none;transition:border-color .15s,color .15s}
+.dmw-leer a{display:block;padding:16px 20px;border:1px solid #D9E0F0;border-radius:12px;background:#fff;color:#0A1230;font-size:16px;font-weight:500;line-height:1.4;text-decoration:none;transition:border-color .15s,color .15s}
 .dmw-leer a::after{content:' →';color:#1347CC}
 .dmw-leer a:hover{border-color:#1347CC;color:#1347CC}
 </style>

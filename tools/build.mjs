@@ -546,11 +546,11 @@ function enlacesSectorCiudad(html, file) {
   }).join('\n');
 
   const css = `<style>
-.sec-ciudad-row{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#0d0d0d;border:1px solid var(--border,#1E1E1E);border-radius:10px;text-decoration:none;transition:border-color .15s}
+.sec-ciudad-row{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#0E1839;border:1px solid var(--border,#1E2B57);border-radius:10px;text-decoration:none;transition:border-color .15s}
 .sec-ciudad-row:hover{border-color:#2563EB}
 .sec-ciudad-ico{display:inline-flex;color:#7FA3F5;flex-shrink:0}
 .sec-ciudad-n{display:block;font-size:14px;font-weight:500;color:var(--white,#fff)}
-.sec-ciudad-l{display:block;font-size:11px;color:var(--blue,#2563EB);margin-top:2px}
+.sec-ciudad-l{display:block;font-size:11px;color:#8FB0FF;margin-top:2px}
 </style>`;
 
   return html.slice(0, i) + css + marca + '\n' + filas + '\n      </div>' + html.slice(fin);
@@ -836,6 +836,7 @@ function main() {
     html = relacionadosBlog(html, file);
     html = inyectarChrome(html, file);
     html = inyectarScriptChrome(html, file);
+    html = portfolio.escaparate(html, file, ROOT);
     html = marcarWhatsApp(html, file);
     html = fase4Ecosistema(html);
     html = fase4NoindexCiudades(html, file);

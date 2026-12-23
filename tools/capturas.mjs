@@ -6,7 +6,7 @@
  *   node tools/capturas.mjs --forzar   las rehace todas (para refrescarlas)
  *   node tools/capturas.mjs --todas    todas las webs de /proyectos, no solo la home
  *
- * Guarda /proyectos-capturas/<dominio>.jpg a 640x400 (viewport 1280x800 a
+ * Guarda /proyectos-capturas/<dominio>.webp a 640x400 (viewport 1280x800 a
  * escala 0,5) y después ejecuta build.mjs para que la home las muestre.
  * Necesita `npm i --no-save playwright && npx playwright install chromium`.
  * En GitHub lo hace el workflow .github/workflows/capturas.yml.
@@ -47,10 +47,22 @@ const ctx = await browser.newContext({
   userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 });
 
+// Playwright no exporta WebP: se convierte en un canvas de Chromium (pesa menos que el JPEG).
+const lienzo = await ctx.newPage();
+async function aWebp(png) {
+  const url = await lienzo.evaluate(async src => {
+    const i = new Image(); i.src = src; await i.decode();
+    const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+    c.getContext('2d').drawImage(i, 0, 0);
+    return c.toDataURL('image/webp', .76);
+  }, 'data:image/png;base64,' + png.toString('base64'));
+  return Buffer.from(url.split(',')[1], 'base64');
+}
+
 let hechas = 0, fallos = 0;
 for (const p of webs) {
   const dom = dominio(p.url);
-  const destino = path.join(dir, dom + '.jpg');
+  const destino = path.join(dir, dom + '.webp');
   if (!FORZAR && fs.existsSync(destino)) { console.log(`  = ${dom} (ya existe)`); continue; }
   const page = await ctx.newPage();
   try {
@@ -58,7 +70,7 @@ for (const p of webs) {
     await page.addStyleTag({ content: SIN_COOKIES }).catch(() => {});
     await page.waitForTimeout(2500);               // animaciones de entrada y lazy-load
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: destino, type: 'jpeg', quality: 78 });
+    fs.writeFileSync(destino, await aWebp(await page.screenshot({ type: 'png' })));
     console.log(`  ✓ ${dom}`);
     hechas++;
   } catch (e) {

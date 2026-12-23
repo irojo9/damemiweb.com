@@ -5,7 +5,7 @@
  * tal y como figuran allí. No se inventa ninguna.
  *
  * Capturas: las genera `node tools/capturas.mjs` (Playwright) en
- * /proyectos-capturas/<dominio>.jpg, y el workflow .github/workflows/capturas.yml
+ * /proyectos-capturas/<dominio>.webp, y el workflow .github/workflows/capturas.yml
  * lo hace solo en GitHub. Si una captura aún no existe, la tarjeta enseña una
  * vista previa diseñada (barra de navegador + nombre del cliente en el color de
  * su sector), nunca un aviso de "pendiente". En cuanto la imagen existe y se
@@ -61,69 +61,87 @@ export function seleccion(bloques, n = 9, destacadas = DESTACADAS) {
   return out;
 }
 
+/** Colores de los rótulos de la calle, en rotación: [fondo, letra]. */
+const ROTULOS = [['#FFD02F', '#0A1230'], ['#0A1230', '#FFFFFF'], ['#FFFFFF', '#1347CC'], ['#C8202F', '#FFFFFF']];
+
+/** Cada web es un escaparate: rótulo con el nombre, toldo y la captura en la luna. */
 export function tarjetas(root, items) {
-  return items.map(p => {
+  return items.map((p, i) => {
     const dom = dominio(p.url);
-    const captura = path.join(root, DIR_CAPTURAS, dom + '.jpg');
+    const [fondo, letra] = ROTULOS[i % ROTULOS.length];
     const alt = `Captura de la página web de ${p.nombre}, ${p.sector.toLowerCase()}`;
-    const medio = fs.existsSync(captura)
-      ? `<img src="/${DIR_CAPTURAS}/${dom}.jpg" alt="${esc(alt)}" width="${ANCHO}" height="${ALTO}" loading="lazy" decoding="async"/>`
-      : `<span class="pf-prev" role="img" aria-label="${esc(`Vista previa de la web de ${p.nombre}`)}" style="--c:${p.color || '#7FA3F5'}">
-            <span class="pf-bar" aria-hidden="true"><i></i><i></i><i></i><span class="pf-url">${esc(dom)}</span></span>
-            <span class="pf-mock" aria-hidden="true"><span class="pf-mock-n">${esc(p.nombre)}</span><span class="pf-mock-l"></span><span class="pf-mock-l s"></span><span class="pf-mock-b"></span></span>
-          </span>`;
-    return `      <a href="${p.url}" target="_blank" rel="noopener" class="pf-card">
-        <span class="pf-shot">${medio}</span>
-        <span class="pf-body">
-          <span class="pf-name">${esc(p.nombre)}</span>
-          <span class="pf-sector">${esc(p.sector)}</span>
-        </span>
-        <span class="pf-go">Ver web <span aria-hidden="true">↗</span></span>
-      </a>`;
+    const medio = fs.existsSync(path.join(root, DIR_CAPTURAS, dom + '.webp'))
+      ? `<img src="/${DIR_CAPTURAS}/${dom}.webp" alt="${esc(alt)}" width="${ANCHO}" height="${ALTO}"${i > 3 ? ' loading="lazy"' : ''} decoding="async"/>`
+      : `<span class="esc-sin">${esc(dom)}</span>`;
+    return `      <li><a href="${p.url}" target="_blank" rel="noopener" class="esc" style="--r:${fondo};--t:${letra}">
+        <span class="esc-rot">${esc(p.nombre)}</span>
+        <span class="esc-luna">${medio}</span>
+        <span class="esc-pie">${esc(p.sector)} <b>Ver web</b></span>
+      </a></li>`;
   }).join('\n');
 }
 
+/** Escaparate suelto para el hero de las paginas de ciudad y de sector. */
+const TOLDO = `linear-gradient(#000 0 0) 0 0/100% 15px no-repeat,radial-gradient(circle 11px at 11px 0,#000 96%,#0000) 0 15px/22px 11px repeat-x`;
+const ESCAPARATE_CSS = `<style>
+.hero{background:#1347CC!important;border-color:#1347CC!important}
+.hero h1,.hero h1 *{color:#fff}.hero h1 em{color:#FFD02F}
+.hero :is(p,strong,.eyebrow,.pnote,.price-note,.pbig,.price-big,.price-main,.hsl,.hsn,.hs-l,.hs-n,.hf,.bg,.btn-g,.btn-ghost,.btn-outline){color:#fff!important}
+.hero :is(.prow,.price-row,.hstats,.hero-stats,.hs,.bg,.btn-g,.btn-ghost,.btn-outline){border-color:rgba(255,255,255,.4)!important}
+.dmw-esc{display:block;text-decoration:none;color:#fff;max-width:520px;width:100%;justify-self:end;font-family:'DM Sans',system-ui,sans-serif}
+.dmw-esc-rot{display:block;text-align:center;padding:18px 16px;background:#FFD02F;color:#0A1230;font:700 23px/1.1 'Archivo','Archivo Reserva',Arial,sans-serif;letter-spacing:-.015em;border-radius:6px 6px 0 0}
+.dmw-esc-luna{position:relative;display:block;border:solid #0A1230;border-width:0 10px 10px;overflow:hidden;background:#fff}
+.dmw-esc-luna::before{content:'';position:absolute;z-index:1;inset:0 -10px auto;height:26px;background:repeating-linear-gradient(90deg,#C8202F 0 22px,#fff 22px 44px);-webkit-mask:${TOLDO};mask:${TOLDO}}
+.dmw-esc img{display:block;width:100%;height:auto;padding-top:15px}
+.dmw-esc-pie{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:15px}.dmw-esc-pie b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.dmw-esc{justify-self:start}}
+</style>`;
+
+/* Que web se ensena en cada oficio. Donde no hay captura del mismo oficio rota
+   entre todas: el pie dice de que sector es, sin hacerla pasar por otra cosa. */
+const POR_OFICIO = [
+  [/fontaner/, ['elfontanerodemadrid.com', 'fontaneriacalderon.com']],
+  [/reformas|pintores|tejados/, ['construccioneskraft.com']],
+  [/mudanzas|portes|vaciados|taxis/, ['mamudanzas.com']],
+  [/peluquer|estetica/, ['adrianoterosalondebelleza.com']],
+  [/academias|coaches|abogados|psicologos|dentistas|nutricionistas|fotografos/, ['fide13formacion.com']],
+  [/electricistas|cerrajeros|talleres|climatizacion|reparaciones/, ['elfontanerodemadrid.com']]
+];
+const GENERALES = ['elfontanerodemadrid.com', 'fide13formacion.com', 'mamudanzas.com', 'construccioneskraft.com', 'adrianoterosalondebelleza.com', 'fontaneriacalderon.com'];
+
+export function escaparate(html, file, root) {
+  if (!/^(web|diseno-web)-/.test(file)) return html;
+  const marca = /<!--dmw:escaparate-->[\s\S]*?<!--\/dmw:escaparate-->/;
+  const cajas = [
+    /<div class="hvis">\s*<svg[\s\S]*?<\/svg>\s*<\/div>/,
+    /<div class="hero-img">\s*<svg[\s\S]*?<\/svg>\s*<\/div>/,
+    /<div class="hero-vis">\s*<div class="hero-vis-num">[\s\S]*?<\/div>\s*<div class="hero-vis-txt">[\s\S]*?<\/div>\s*<\/div>/
+  ];
+  const re = [marca, ...cajas].find(r => r.test(html));
+  if (!re) return html;
+  const propias = POR_OFICIO.find(([r]) => r.test(file));
+  const lista = (propias ? propias[1] : GENERALES).filter(d => fs.existsSync(path.join(root, DIR_CAPTURAS, d + '.webp')));
+  const n = [...file].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const dom = lista[n % lista.length];
+  const web = leerProyectos().flatMap(b => b.proyectos.map(p => ({ ...p, sector: b.sector }))).find(p => dominio(p.url) === dom);
+  if (!web) return html;
+  return html.replace(re, () => `<!--dmw:escaparate-->${ESCAPARATE_CSS}<a class="dmw-esc" href="${web.url}" target="_blank" rel="noopener"><span class="dmw-esc-rot">${esc(web.nombre)}</span><span class="dmw-esc-luna"><img src="/${DIR_CAPTURAS}/${dom}.webp" alt="${esc(`Página web de ${web.nombre}, cliente de Dame mi web`)}" width="${ANCHO}" height="${ALTO}" decoding="async"/></span><span class="dmw-esc-pie">Cliente real · ${esc(web.sector)} <b>Ver web</b></span></a><!--/dmw:escaparate-->`);
+}
+
+/** La calle de escaparates de la home. Los estilos están en index.html. */
 export function seccion(cfg, root) {
   const items = seleccion(leerProyectos(), 9);
   const total = leerProyectos().reduce((n, b) => n + b.proyectos.length, 0);
   return `<!-- PORTFOLIO — WEBS DE CLIENTES -->
-<style>
-#portfolio{padding:84px 0}
-#portfolio .pf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:36px}
-#portfolio .pf-all{font-size:13px;font-weight:500;color:var(--bright);letter-spacing:.04em;white-space:nowrap}
-.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
-.pf-card{display:flex;flex-direction:column;background:var(--navy2);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .18s,transform .18s}
-.pf-card:hover{border-color:var(--bright);transform:translateY(-3px)}
-.pf-shot{display:block;aspect-ratio:${ANCHO}/${ALTO};background:#111;overflow:hidden;max-width:100%}
-.pf-shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.pf-prev{display:flex;flex-direction:column;width:100%;height:100%;background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,var(--c) 32%,transparent),transparent 60%),linear-gradient(160deg,#16181d,#0f1013)}
-.pf-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06)}
-.pf-bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
-.pf-url{flex:1;min-width:0;margin-left:8px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);font-size:11px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-mock{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 26px}
-.pf-mock-n{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);line-height:1.15;color:#fff;letter-spacing:-.01em}
-.pf-mock-l{display:block;height:7px;width:72%;border-radius:4px;background:rgba(255,255,255,.12)}
-.pf-mock-l.s{width:48%}
-.pf-mock-b{display:block;margin-top:6px;height:26px;width:112px;border-radius:8px;background:var(--c);opacity:.9}
-.pf-body{display:block;padding:16px 18px 4px}
-.pf-name{display:block;font-family:var(--serif);font-size:17px;font-weight:400;color:var(--white);letter-spacing:-.01em}
-.pf-sector{display:block;margin-top:4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mist)}
-.pf-go{display:block;padding:10px 18px 18px;font-size:13px;font-weight:500;color:var(--bright)}
-@media(prefers-reduced-motion:reduce){.pf-card:hover{transform:none}}
-</style>
 <section id="portfolio">
-  <div class="w">
-    <div class="pf-head">
-      <div>
-        <div class="s-label rv">Trabajos reales</div>
-        <h2 class="s-title rv">Webs que ya están <span class="it">online.</span></h2>
-      </div>
-      <a href="/proyectos" class="pf-all rv">Ver los ${total} proyectos →</a>
-    </div>
-    <div class="pf-grid rv">
-${tarjetas(root, items)}
-    </div>
+  <div class="w calle-cab">
+    <h2>Webs que ya están online</h2>
+    <a href="/proyectos">Ver los ${total} proyectos</a>
+    <div class="calle-nav" hidden><button type="button" data-paso="-1" aria-label="Escaparates anteriores">←</button><button type="button" data-paso="1" aria-label="Escaparates siguientes">→</button></div>
   </div>
+  <ul class="calle" tabindex="0" aria-label="Webs de clientes">
+${tarjetas(root, items)}
+  </ul>
 </section>`;
 }
 
@@ -135,20 +153,10 @@ export function otrosServicios(cfg, icon) {
         <span class="os-d">${esc(texto)}</span>
       </a>`;
   return `<!-- OTROS SERVICIOS -->
-<style>
-#otros-servicios{padding:64px 0;border-top:1px solid var(--line)}
-.os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px}
-.os-card{display:block;background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:border-color .15s}
-.os-card:hover{border-color:var(--bright)}
-.os-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(127,163,245,.12);color:var(--bright);margin-bottom:14px}
-.os-t{display:block;font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px}
-.os-d{display:block;font-size:14px;font-weight:300;color:var(--mist);line-height:1.65}
-</style>
 <section id="otros-servicios">
   <div class="w">
-    <div class="s-label rv">Otros servicios</div>
-    <h2 class="s-title rv" style="font-size:clamp(23px,3vw,34px)">Si necesitas <span class="it">algo más.</span></h2>
-    <div class="os-grid rv">
+    <h2>Si necesitas algo más</h2>
+    <div class="os-grid">
 ${item('/auditorias', 'search', 'Auditorías', `Auditoría SEO por ${cfg.auditoriaSeo.priceFull} y auditoría de redes por ${cfg.auditoriaRrss.priceFull}. Informe PDF con plan de acción.`)}
 ${item('/marketing', 'chart', 'Marketing mensual', `Gestión de redes desde ${cfg.rrss.priceFull} y campañas de pago desde ${cfg.campanas.priceFull} de gestión. Sin permanencia.`)}
 ${item('https://www.autoridadgeo.com', 'sparkles', 'AutoridadGEO', 'Nuestro servicio hermano para que los asistentes de IA con búsqueda encuentren y citen tu marca.', true)}

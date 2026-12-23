@@ -248,27 +248,27 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const lista = arr => arr.length > 1 ? arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1] : arr[0];
 
 const CSS = `<style>
-.dmw-loc{padding:72px 0;background:#0F0F0F;border-top:1px solid var(--border,#242424);color:#F6F3EE}
-.dmw-loc h2{font-family:var(--display,'Fraunces',Georgia,serif);font-size:clamp(30px,4.2vw,50px);font-weight:300;letter-spacing:.01em;line-height:1.02;margin:0 0 18px}
-.dmw-loc h2 span{color:rgba(255,255,255,.45)}
-.dmw-loc h3{font-size:17px;font-weight:600;margin:0 0 6px;color:#F6F3EE}
-.dmw-loc p,.dmw-loc li{font-size:16px;font-weight:300;line-height:1.75;color:rgba(255,255,255,.72)}
+.dmw-loc{padding:72px 0;background:#0C1536;border-top:1px solid var(--border,#24325F);color:#F2F5FC}
+.dmw-loc h2{font-family:var(--display,'Archivo','Archivo Reserva',Arial,sans-serif);font-size:clamp(30px,4.2vw,50px);font-weight:400;letter-spacing:.01em;line-height:1.02;margin:0 0 18px}
+.dmw-loc h2 span{color:#A9B6DA}
+.dmw-loc h3{font-size:17px;font-weight:600;margin:0 0 6px;color:#F2F5FC}
+.dmw-loc p,.dmw-loc li{font-size:16px;font-weight:400;line-height:1.75;color:rgba(255,255,255,.72)}
 .dmw-loc .lead{max-width:760px;margin:0 0 32px}
 .dmw-loc .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 40px}
-.dmw-loc .lc{border:1px solid var(--border,#242424);border-radius:14px;padding:22px}
+.dmw-loc .lc{border:1px solid var(--border,#24325F);border-radius:14px;padding:22px}
 .dmw-loc .lc p{font-size:15px;margin:0}
 .dmw-loc .qs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px;padding:0;list-style:none}
-.dmw-loc .qs li{font-size:14px;line-height:1.3;padding:9px 15px;border:1px solid var(--border,#242424);border-radius:100px;color:rgba(255,255,255,.8)}
+.dmw-loc .qs li{font-size:14px;line-height:1.3;padding:9px 15px;border:1px solid var(--border,#24325F);border-radius:100px;color:rgba(255,255,255,.8)}
 .dmw-loc .qs li::before{content:'⌕ ';color:#7FA3F5}
-.dmw-loc details{border-top:1px solid var(--border,#242424);padding:16px 0}
-.dmw-loc details:last-child{border-bottom:1px solid var(--border,#242424)}
-.dmw-loc summary{cursor:pointer;font-size:17px;font-weight:500;color:#F6F3EE;list-style:none}
+.dmw-loc details{border-top:1px solid var(--border,#24325F);padding:16px 0}
+.dmw-loc details:last-child{border-bottom:1px solid var(--border,#24325F)}
+.dmw-loc summary{cursor:pointer;font-size:17px;font-weight:500;color:#F2F5FC;list-style:none}
 .dmw-loc summary::-webkit-details-marker{display:none}
 .dmw-loc summary::after{content:'+';float:right;color:#7FA3F5}
 .dmw-loc details[open] summary::after{content:'−'}
 .dmw-loc details p{margin:10px 0 0}
 .dmw-loc .links{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
-.dmw-loc .links a{font-size:14px;color:#F6F3EE;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(127,163,245,.6)}
+.dmw-loc .links a{font-size:14px;color:#F2F5FC;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(127,163,245,.6)}
 .dmw-loc .links a:hover{color:#7FA3F5}
 @media(max-width:640px){.dmw-loc{padding:56px 0}}
 </style>`;
